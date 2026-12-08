@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAVRELISHKA — Papelería y Creaciones Personalizadas</title>
+<meta name="description" content="MAVRELISHKA: útiles escolares, materiales artísticos, artículos de oficina y creaciones personalizadas en Santo Domingo, República Dominicana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. VARIABLES DE COLOR Y BASE
+   Los 4 colores principales pueden cambiarse desde el panel de administración.
+   ===================================================================== */
+:root{
+  --blue:#2D6CDF;      /* Azul: elementos principales y navegación */
+  --purple:#7E57C2;    /* Morado: botones secundarios, títulos y detalles */
+  --green:#2EAD6B;     /* Verde: disponibilidad y confirmaciones */
+  --teal:#17B8B0;      /* Turquesa: acentos, etiquetas y decoración */
+  --red:#E0475B;
+  --amber:#E89B12;
+  --ink:#23264A;
+  --muted:#5E6385;
+  --line:#E4E7F2;
+  --bg:#F7F8FD;
+  --card:#FFFFFF;
+  --radius:18px;
+  --shadow:0 6px 22px rgba(35,38,74,.08);
+  --shadow-hover:0 12px 30px rgba(35,38,74,.14);
+  --blue-soft:color-mix(in srgb,var(--blue) 12%,white);
+  --purple-soft:color-mix(in srgb,var(--purple) 12%,white);
+  --green-soft:color-mix(in srgb,var(--green) 14%,white);
+  --teal-soft:color-mix(in srgb,var(--teal) 14%,white);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Fredoka","Nunito",sans-serif;line-height:1.2;margin:0 0 .5em}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+.container{width:min(1180px,100% - 32px);margin-inline:auto}
+section{scroll-margin-top:84px;padding:64px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 34px}
+.section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--purple)}
+.section-head p{color:var(--muted);margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s,opacity .18s;white-space:nowrap}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-secondary{background:var(--purple);color:#fff}
+.btn-success{background:var(--green);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn-ghost{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:7px 13px;font-size:.88rem}
+.btn-block{width:100%}
+.icon{width:20px;height:20px;flex:none}
+
+/* ===== Encabezado ===== */
+.topbar{background:linear-gradient(90deg,var(--blue),var(--purple),var(--teal));color:#fff;font-size:.82rem;text-align:center;padding:6px 12px;font-weight:700}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(35,38,74,.07)}
+.header-inner{display:flex;align-items:center;gap:14px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:none}
+.brand-mark{width:46px;height:46px;flex:none}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.logo-word{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.04em;background:linear-gradient(90deg,var(--blue),var(--purple) 45%,var(--teal) 75%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.brand-sub{font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* En computadora el menú ocupa su propia fila debajo del logotipo */
+@media (min-width:1181px){.header-inner{flex-wrap:wrap;padding-top:8px}.header-actions{margin-left:auto}nav.main-nav{order:3;width:100%;border-top:1px solid var(--line)}nav.main-nav ul{justify-content:center;padding:4px 0}nav.main-nav a,nav.main-nav button{padding:8px 8px;font-size:.85rem}section{scroll-margin-top:136px}}
+nav.main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px;margin:0;padding:0}
+nav.main-nav a,nav.main-nav button{display:block;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.88rem;background:none;border:0;cursor:pointer;transition:background .15s,color .15s}
+nav.main-nav a:hover,nav.main-nav button:hover{background:var(--blue-soft);color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;border:0;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none}
+.icon-btn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--blue) 20%,white)}
+.icon-btn.admin{background:var(--purple-soft);color:var(--purple)}
+.badge{position:absolute;top:-6px;right:-6px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.badge.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.menu-toggle{display:none}
+.role-pill{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+.role-pill.admin{background:var(--purple-soft);color:var(--purple)}
+
+@media (max-width:1180px){
+  .menu-toggle{display:grid}
+  nav.main-nav{position:fixed;inset:72px 0 auto 0;background:#fff;box-shadow:0 14px 30px rgba(35,38,74,.15);transform:translateY(-130%);transition:transform .25s;max-height:calc(100vh - 72px);overflow:auto;margin:0}
+  nav.main-nav.open{transform:none}
+  nav.main-nav ul{flex-direction:column;padding:10px 16px 18px}
+  nav.main-nav a,nav.main-nav button{padding:12px;font-size:1rem;width:100%;text-align:left}
+  .header-actions{margin-left:auto}
+}
+@media (max-width:520px){
+  .brand-sub,.role-pill{display:none}
+  .logo-word{font-size:1.15rem}
+  .brand-mark{width:38px;height:38px}
+  .icon-btn{width:38px;height:38px}
+}
+
+/* ===== Portada ===== */
+.hero{padding:56px 0 40px;background:radial-gradient(circle at 10% 20%,var(--teal-soft),transparent 40%),radial-gradient(circle at 90% 10%,var(--purple-soft),transparent 40%),radial-gradient(circle at 70% 90%,var(--blue-soft),transparent 45%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:.15em}
+.hero h1 .logo-word{font-size:inherit;white-space:normal;word-break:break-word}
+.hero .slogan{font-family:"Fredoka",sans-serif;font-size:clamp(1.25rem,2.6vw,1.7rem);color:var(--purple);margin:0 0 14px;font-weight:600}
+.hero p.lead{color:var(--muted);font-size:1.06rem;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-art{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.welcome{margin-top:26px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);max-width:560px}
+.welcome .dot{width:42px;height:42px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;flex:none;font-size:1.3rem}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:460px;margin:auto}}
+
+/* ===== Tarjetas genéricas ===== */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:var(--shadow);border:0;cursor:pointer;font-weight:700;transition:transform .15s,background .15s}
+.chip:hover{transform:translateY(-2px);background:var(--teal-soft)}
+.chip small{color:var(--muted);font-weight:700}
+
+/* ===== Quiénes somos ===== */
+.about{background:#fff}
+.about-card{padding:28px;border-top:5px solid var(--c,var(--blue))}
+.about-card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,white);color:var(--c);margin-bottom:14px}
+.about-card h3{color:var(--c)}
+.about-card p{margin:0;color:var(--muted)}
+
+/* ===== Catálogo ===== */
+.filters{display:grid;grid-template-columns:2fr 1.3fr .8fr .8fr 1.2fr auto;gap:10px;background:#fff;padding:14px;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.78rem;font-weight:800;color:var(--muted)}
+.input,select.input,textarea.input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;outline:none;transition:border .15s,box-shadow .15s}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+textarea.input{resize:vertical;min-height:80px}
+@media (max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}}
+.results-info{color:var(--muted);font-weight:700;font-size:.9rem;margin:0 4px 16px}
+.demo-note{background:var(--teal-soft);color:color-mix(in srgb,var(--teal) 60%,black);border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:700;margin-bottom:14px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px}
+.product{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.pimg{aspect-ratio:4/3;background:#F2F4FA;display:grid;place-items:center;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--teal-soft);color:color-mix(in srgb,var(--teal) 65%,black)}
+.product h3{font-size:1.08rem;margin:2px 0 0}
+.product .desc{color:var(--muted);font-size:.88rem;margin:0;flex:1}
+.price{font-family:"Fredoka",sans-serif;font-size:1.35rem;font-weight:700;color:var(--blue)}
+.stock{font-size:.82rem;font-weight:800;display:flex;align-items:center;gap:6px}
+.stock::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.stock.ok{color:var(--green)}
+.stock.low{color:var(--amber)}
+.stock.out{color:var(--red)}
+.demo-tag{font-size:.7rem;color:var(--muted);font-weight:700}
+.featured-badge{position:absolute;top:10px;left:10px;background:var(--purple);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.soldout-ribbon{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.buy{display:flex;gap:8px;align-items:center;margin-top:6px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:#fff}
+.qty button{width:32px;height:36px;border:0;background:none;font-weight:800;font-size:1.1rem;cursor:pointer;color:var(--blue)}
+.qty button:disabled{color:#bbb;cursor:not-allowed}
+.qty input{width:38px;text-align:center;border:0;outline:none;font-weight:800;-moz-appearance:textfield;appearance:textfield;background:transparent}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.buy .btn{flex:1;padding:9px 10px;font-size:.86rem}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+
+/* ===== Servicios ===== */
+.services{background:linear-gradient(180deg,#fff,var(--bg))}
+.service{overflow:hidden;display:flex;flex-direction:column}
+.service:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.service .simg{aspect-ratio:16/10;background:var(--purple-soft)}
+.service .simg svg{width:100%;height:100%;display:block}
+.service .sbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.service p{color:var(--muted);margin:0;flex:1}
+.price-note{font-size:.82rem;font-weight:700;color:var(--purple);background:var(--purple-soft);padding:6px 10px;border-radius:10px}
+
+/* ===== Carrito ===== */
+.cart-section{background:#fff}
+.cart-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media (max-width:900px){.cart-wrap{grid-template-columns:1fr}}
+.cart-list{display:flex;flex-direction:column;gap:12px}
+.cart-item{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.cart-item img{width:88px;height:66px;object-fit:contain;background:#F2F4FA;border-radius:10px}
+.cart-item h4{margin:0 0 2px;font-size:1rem}
+.cart-item .meta{font-size:.85rem;color:var(--muted)}
+.cart-item .sub{font-weight:800;color:var(--blue);text-align:right;min-width:110px}
+.cart-item .controls{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.link-danger{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;font-size:.85rem;padding:4px}
+@media (max-width:560px){.cart-item{grid-template-columns:70px 1fr}.cart-item img{width:70px;height:54px}.cart-item .sub{grid-column:1/-1;text-align:left}}
+.summary{padding:20px;position:sticky;top:96px;border:1.5px solid var(--line);box-shadow:none}
+.summary h3{color:var(--purple)}
+.sum-row{display:flex;justify-content:space-between;padding:6px 0;color:var(--muted);font-weight:700}
+.sum-total{display:flex;justify-content:space-between;padding:12px 0;margin-top:6px;border-top:2px dashed var(--line);font-family:"Fredoka",sans-serif;font-size:1.4rem;font-weight:700;color:var(--ink)}
+.summary .btn{margin-top:8px}
+.notice{border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:700;margin-bottom:12px}
+.notice.warn{background:#FFF4DE;color:#8A5A00}
+.notice.info{background:var(--blue-soft);color:color-mix(in srgb,var(--blue) 70%,black)}
+.notice.ok{background:var(--green-soft);color:color-mix(in srgb,var(--green) 65%,black)}
+
+/* ===== Información y contacto ===== */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.info-card{padding:22px}
+.info-card h3{display:flex;align-items:center;gap:10px;font-size:1.1rem;color:var(--blue)}
+.info-card ul{list-style:none;padding:0;margin:0}
+.info-card li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.info-card li:last-child{border:0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.contact-form{padding:24px;display:flex;flex-direction:column;gap:12px}
+
+/* ===== Integrantes ===== */
+.team{background:#fff}
+.member{padding:24px;text-align:center;border-top:6px solid var(--c);display:flex;flex-direction:column;align-items:center;height:100%}
+.member .avatar{width:84px;height:84px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,white);color:var(--c);display:grid;place-items:center;margin-bottom:14px}
+.member h3{font-size:1.15rem;margin-bottom:6px}
+.member .role{font-size:.8rem;font-weight:800;color:#fff;background:var(--c);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.member p{color:var(--muted);margin:0;font-size:.93rem}
+
+/* ===== Pie de página ===== */
+footer{background:var(--ink);color:#DCDFF2;padding:52px 0 26px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:1.05rem}
+footer a{color:#BFE9E6;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.foot-logo{font-family:"Fredoka",sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(90deg,#8FB4FF,#C7A8FF,#7FE3DC,#8EE3B4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;text-align:center;font-size:.86rem}
+.thanks{font-family:"Fredoka",sans-serif;font-size:1.1rem;color:#fff;margin-bottom:8px}
+
+/* ===== Modales ===== */
+.modal{position:fixed;inset:0;background:rgba(25,27,55,.55);display:grid;place-items:center;z-index:100;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal-box{background:#fff;border-radius:24px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.25);position:relative;animation:pop .25s}
+.modal-box.wide{width:min(720px,100%)}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);cursor:pointer;font-size:1.2rem;font-weight:800;color:var(--muted)}
+.login-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:520px){.login-options{grid-template-columns:1fr}}
+.login-opt{border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.login-opt .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.login-opt p{margin:0;font-size:.86rem;color:var(--muted)}
+.error-msg{color:var(--red);font-weight:800;font-size:.9rem;min-height:1.2em}
+.warn-box{background:#FFF4DE;color:#7A5200;border-radius:12px;padding:10px 12px;font-size:.82rem;margin-top:12px}
+table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+.tbl td.num,.tbl th.num{text-align:right}
+
+/* ===== Panel de administración ===== */
+.admin-section{background:linear-gradient(180deg,var(--purple-soft),var(--bg) 220px)}
+.admin-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.admin-head h2{color:var(--purple);margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:0;padding:9px 15px;border-radius:999px;background:#fff;font-weight:800;cursor:pointer;box-shadow:var(--shadow);color:var(--muted)}
+.tab.active{background:var(--purple);color:#fff}
+.panel{padding:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat{padding:18px;border-left:5px solid var(--c)}
+.stat .n{font-family:"Fredoka",sans-serif;font-size:2rem;font-weight:700;color:var(--c);line-height:1}
+.stat .l{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:4px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 70px;gap:10px;align-items:center;font-size:.86rem;font-weight:700}
+.bar{height:14px;border-radius:999px;background:var(--bg);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+@media (max-width:560px){.bar-row{grid-template-columns:1fr 60px}.bar-row .bar{grid-column:1/-1;order:3}}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.thumb{width:54px;height:40px;object-fit:contain;background:#F2F4FA;border-radius:8px}
+.mini-input{width:90px;padding:6px 8px;border-radius:9px;border:1.5px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+.preview{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.preview img{width:160px;height:120px;object-fit:contain;background:#F2F4FA;border-radius:12px;border:1.5px dashed var(--line)}
+.check{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--purple)}
+.status{font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st-Pendiente{background:#FFF4DE;color:#8A5A00}
+.st-En{background:var(--blue-soft);color:var(--blue)}
+.st-Completado{background:var(--green-soft);color:var(--green)}
+.st-Cancelado{background:#FDE7EA;color:var(--red)}
+.color-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:640px){.color-row{grid-template-columns:1fr 1fr}}
+.color-row input[type=color]{width:100%;height:44px;border:0;border-radius:10px;cursor:pointer;background:none;padding:0}
+.order-items{font-size:.82rem;color:var(--muted);margin:0;padding-left:16px}
+
+/* ===== Mensajes emergentes ===== */
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(440px,calc(100% - 24px))}
+.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pop .25s;width:100%;text-align:center}
+.toast.ok{background:var(--green)}
+.toast.err{background:var(--red)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     ENCABEZADO Y NAVEGACIÓN
+     ===================================================================== -->
+<div class="topbar">✏️ Precios en pesos dominicanos (RD$) · Pedidos por solicitud vía WhatsApp</div>
+<header class="site">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".55" stop-color="var(--purple)"/><stop offset="1" stop-color="var(--teal)"/></linearGradient></defs>
+        <rect width="48" height="48" rx="14" fill="url(#lg)"/>
+        <g transform="rotate(-40 24 24)"><rect x="9" y="20" width="24" height="8" rx="1.5" fill="#FFD45C"/><rect x="5" y="20" width="5" height="8" rx="2" fill="#F48FB1"/><polygon points="33,20 41,24 33,28" fill="#FCE7C8"/><polygon points="38.5,22.8 41,24 38.5,25.2" fill="#23264A"/></g>
+        <path d="M36 7l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#fff"/>
+      </svg>
+      <span class="brand-text"><span class="logo-word" data-bind="name">MAVRELISHKA</span><span class="brand-sub">Papelería y Creaciones Personalizadas</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#quienes-somos">Quiénes somos</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#servicios">Servicios personalizados</a></li>
+        <li><a href="#informacion">Información del negocio</a></li>
+        <li><a href="#integrantes">Integrantes y aportes al proyecto</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#carrito">Carrito de compras</a></li>
+        <li><button type="button" data-open-login id="navLoginBtn">Iniciar sesión</button></li>
+        <li class="admin-only hidden"><a href="#admin">Panel de administración</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <span class="role-pill hidden" id="rolePill"></span>
+      <a class="icon-btn admin admin-only hidden" href="#admin" title="Panel de administración" aria-label="Panel de administración">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-open-login title="Perfil / Iniciar sesión" aria-label="Perfil e inicio de sesión">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </button>
+      <a class="icon-btn" href="#carrito" title="Mi carrito" aria-label="Mi carrito">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- =====================================================================
+     INICIO
+     ===================================================================== -->
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">✦ Papelería y Creaciones Personalizadas</span>
+      <h1><span class="logo-word" data-bind="name">MAVRELISHKA</span></h1>
+      <p class="slogan" data-bind="slogan">Tu creatividad comienza aquí</p>
+      <p class="lead" data-bind="description">Útiles escolares, materiales artísticos, artículos de oficina y creaciones personalizadas hechas con cariño en Santo Domingo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#productos">Explorar productos</a>
+        <a class="btn btn-secondary" href="#servicios">Descubrir nuestras creaciones</a>
+      </div>
+      <div class="welcome">
+        <div class="dot">🌸</div>
+        <div><strong>¡Bienvenido/a!</strong><br><span style="color:var(--muted);font-size:.92rem">Explora el catálogo, arma tu carrito y envíanos tu pedido por WhatsApp. ¡Te esperamos!</span></div>
+      </div>
+    </div>
+    <!-- Ilustración decorativa de la portada -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 400" width="100%">
+        <circle cx="240" cy="200" r="170" fill="var(--blue-soft)"/>
+        <circle cx="360" cy="90" r="44" fill="var(--teal-soft)"/>
+        <rect x="120" y="90" width="190" height="240" rx="18" fill="var(--purple)" transform="rotate(-8 215 210)"/>
+        <rect x="140" y="100" width="190" height="240" rx="18" fill="#fff" stroke="var(--line)" stroke-width="3" transform="rotate(-4 235 220)"/>
+        <g transform="rotate(-4 235 220)">
+          <g fill="var(--blue)">
+            <circle cx="140" cy="125" r="7"/><circle cx="140" cy="160" r="7"/><circle cx="140" cy="195" r="7"/><circle cx="140" cy="230" r="7"/><circle cx="140" cy="265" r="7"/><circle cx="140" cy="300" r="7"/>
+          </g>
+          <g stroke="var(--teal-soft)" stroke-width="3"><path d="M170 150h135M170 180h135M170 210h135M170 240h135M170 270h135M170 300h100"/></g>
+          <text x="172" y="138" font-family="Fredoka,Arial" font-size="22" font-weight="700" fill="var(--purple)">¡Ideas!</text>
+          <path d="M180 260c18-30 40-30 52 0s34 30 52 0" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="275" cy="200" r="16" fill="#FFD45C"/>
+          <g fill="#F48FB1"><circle cx="275" cy="180" r="9"/><circle cx="295" cy="200" r="9"/><circle cx="275" cy="220" r="9"/><circle cx="255" cy="200" r="9"/></g><circle cx="275" cy="200" r="7" fill="#FFD45C"/>
+        </g>
+        <g transform="rotate(35 380 250)"><rect x="300" y="238" width="150" height="24" rx="3" fill="#FFD45C"/><rect x="286" y="238" width="16" height="24" rx="5" fill="#F48FB1"/><polygon points="450,238 478,250 450,262" fill="#FCE7C8"/><polygon points="470,246 478,250 470,254" fill="#23264A"/></g>
+        <g transform="rotate(-60 90 280)"><rect x="20" y="270" width="140" height="20" rx="10" fill="var(--teal)"/><rect x="20" y="270" width="45" height="20" rx="10" fill="var(--green)"/><polygon points="160,272 182,280 160,288" fill="#ddd"/></g>
+        <path d="M395 150l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#FFD45C"/>
+        <path d="M70 110l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="var(--purple)" opacity=".8"/>
+        <circle cx="420" cy="320" r="10" fill="var(--green)" opacity=".7"/>
+        <circle cx="60" cy="200" r="8" fill="var(--teal)" opacity=".8"/>
+        <path d="M330 345q20-20 40 0t40 0" fill="none" stroke="var(--purple)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Productos destacados y categorías populares -->
+  <div class="container" style="margin-top:56px">
+    <div class="section-head"><span class="eyebrow">★ Lo más pedido</span><h2>Productos destacados</h2><p>Una selección especial de nuestra tienda.</p></div>
+    <div class="products" id="featuredGrid"></div>
+    <div class="section-head" style="margin-top:56px"><span class="eyebrow">✦ Explora</span><h2>Categorías populares</h2><p>Toca una categoría para ver sus productos.</p></div>
+    <div class="chips" id="categoryChips"></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     QUIÉNES SOMOS
+     ===================================================================== -->
+<section id="quienes-somos" class="about">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">✦ Nuestra historia</span><h2>Quiénes somos</h2></div>
+    <div class="grid grid-3">
+      <article class="card about-card" style="--c:var(--blue)">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Quiénes somos</h3>
+        <p data-bind="about">MAVRELISHKA es un negocio dedicado a la venta de útiles escolares, materiales de oficina y artículos de papelería. También ofrecemos servicios personalizados, como cartulinas decoradas, cartas creativas, maquetas y otros proyectos escolares. Nuestro objetivo es brindar productos de calidad, precios accesibles y diseños originales que ayuden a nuestros clientes a expresar su creatividad.</p>
+      </article>
+      <article class="card about-card" style="--c:var(--purple)">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+        <h3>Nuestra misión</h3>
+        <p data-bind="mission">Ofrecer materiales y creaciones personalizadas que satisfagan las necesidades escolares, artísticas y personales de nuestros clientes.</p>
+      </article>
+      <article class="card about-card" style="--c:var(--teal)">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Nuestra visión</h3>
+        <p data-bind="vision">Convertirnos en una papelería reconocida por nuestra creatividad, responsabilidad y buen servicio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CATÁLOGO / TIENDA EN LÍNEA
+     ===================================================================== -->
+<section id="productos">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">🛍️ Tienda en línea</span><h2>Productos</h2><p>12 categorías llenas de útiles, colores y materiales creativos. Precios en RD$.</p></div>
+    <div class="filters" role="search">
+      <div class="field"><label for="fSearch">Buscar producto</label><input class="input" id="fSearch" type="search" placeholder="Ej.: lápiz, cartulina, kit…"></div>
+      <div class="field"><label for="fCat">Categoría</label><select class="input" id="fCat"></select></div>
+      <div class="field"><label for="fMin">Precio mín. (RD$)</label><input class="input" id="fMin" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label for="fMax">Precio máx. (RD$)</label><input class="input" id="fMax" type="number" min="0" placeholder="Sin límite"></div>
+      <div class="field"><label for="fSort">Ordenar por</label>
+        <select class="input" id="fSort">
+          <option value="default">Orden del catálogo</option>
+          <option value="name">Nombre (A–Z)</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+        </select></div>
+      <button class="btn btn-ghost" type="button" id="fClear">Limpiar</button>
+    </div>
+    <div class="demo-note">ℹ️ Las cantidades disponibles son un <strong>inventario inicial de ejemplo</strong> para demostración, no existencias reales. Pueden modificarse desde el panel de administración.</div>
+    <p class="results-info" id="resultsInfo" aria-live="polite"></p>
+    <div class="products" id="catalogGrid"></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SERVICIOS PERSONALIZADOS
+     ===================================================================== -->
+<section id="servicios" class="services">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">✂️ Hecho a mano</span><h2>Servicios personalizados</h2><p>Creamos piezas únicas según tu idea. El precio depende del diseño, los materiales y la complejidad del pedido.</p></div>
+    <div class="grid grid-3" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CARRITO DE COMPRAS
+     ===================================================================== -->
+<section id="carrito" class="cart-section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">🛒 Carrito de compras</span><h2>Mi carrito</h2><p>Revisa tus productos antes de finalizar el pedido.</p></div>
+    <div id="cartNotices"></div>
+    <div class="cart-wrap">
+      <div class="cart-list" id="cartList"></div>
+      <aside class="card summary" aria-label="Resumen del pedido">
+        <h3>Resumen</h3>
+        <div class="sum-row"><span>Artículos</span><span id="sumItems">0</span></div>
+        <div class="sum-row"><span>Productos distintos</span><span id="sumLines">0</span></div>
+        <div class="sum-total"><span>Total</span><span id="sumTotal">RD$0.00</span></div>
+        <button class="btn btn-success btn-block" type="button" id="checkoutBtn">Finalizar pedido</button>
+        <a class="btn btn-outline btn-block" href="#productos">Continuar comprando</a>
+        <button class="btn btn-ghost btn-block" type="button" id="clearCartBtn">Vaciar carrito</button>
+        <p style="font-size:.8rem;color:var(--muted);margin:12px 0 0">El pedido se realiza mediante <strong>solicitud por WhatsApp</strong>. No hay pasarela de pago: el pedido no queda pagado ni confirmado hasta que MAVRELISHKA responda.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     INFORMACIÓN DEL NEGOCIO
+     ===================================================================== -->
+<section id="informacion">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">📍 Datos</span><h2>Información del negocio</h2></div>
+    <div class="info-grid">
+      <div class="card info-card">
+        <h3>🏪 Nombre</h3>
+        <p style="margin:0"><strong data-bind="name">MAVRELISHKA</strong> — Papelería y Creaciones Personalizadas</p>
+      </div>
+      <div class="card info-card">
+        <h3>📍 Ubicación</h3>
+        <ul><li data-bind="location">Santo Domingo, República Dominicana</li><li>Dirección exacta: <span data-bind="address">pendiente de definir</span></li></ul>
+      </div>
+      <div class="card info-card">
+        <h3>🕘 Horario de atención</h3>
+        <ul data-bind-list="hours"></ul>
+      </div>
+      <div class="card info-card">
+        <h3>📞 Contacto</h3>
+        <ul><li>Correo: <a data-bind="email" data-href="mailto" href="mailto:Mavrelishka@gmail.com">Mavrelishka@gmail.com</a></li><li>Teléfono / WhatsApp: <a data-bind="phone" data-href="wa" href="https://wa.me/18095631663" target="_blank" rel="noopener">+1 809 563 1663</a></li></ul>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-success" data-href="wa" href="https://wa.me/18095631663" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+      <a class="btn btn-primary" data-href="mailto" href="mailto:Mavrelishka@gmail.com">✉️ Enviar correo</a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     INTEGRANTES Y APORTES AL PROYECTO
+     ===================================================================== -->
+<section id="integrantes" class="team">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">💜 Equipo</span><h2>Integrantes y aportes al proyecto</h2><p>Las cuatro estudiantes que hicieron posible MAVRELISHKA — Papelería y Creaciones Personalizadas.</p></div>
+    <div class="grid grid-4">
+      <article class="card member" style="--c:var(--blue)">
+        <div class="avatar"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Melissa Álvarez González</h3>
+        <span class="role">Elaboración del prompt</span>
+        <p>Elaboró el prompt para la creación de la página web, basándose en las informaciones y aportes proporcionados por cada integrante del equipo.</p>
+      </article>
+      <article class="card member" style="--c:var(--purple)">
+        <div class="avatar"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3>Aleshka Matos Matos</h3>
+        <span class="role">Organización del catálogo</span>
+        <p>Se encargó de crear y organizar el catálogo de los productos que ofrece el negocio.</p>
+      </article>
+      <article class="card member" style="--c:var(--green)">
+        <div class="avatar"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>Marcela Morón Trompetero</h3>
+        <span class="role">Idea inicial del proyecto</span>
+        <p>Propuso y desarrolló la idea inicial del negocio y de la creación de la página web.</p>
+      </article>
+      <article class="card member" style="--c:var(--teal)">
+        <div class="avatar"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></div>
+        <h3>Avril Marie Navarro Mejía</h3>
+        <span class="role">Identidad y recursos del proyecto</span>
+        <p>Adquirió Cloud AI Premium exclusivamente para la realización de este proyecto. Además, creó el nombre de la página web, estableció la contraseña, elaboró la información del negocio y diseñó la paleta de colores.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONTACTO
+     ===================================================================== -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">💬 Escríbenos</span><h2>Contacto</h2><p>¿Tienes una pregunta sobre un producto, un pedido o un trabajo personalizado? Te respondemos con gusto.</p></div>
+    <div class="contact-grid">
+      <form class="card contact-form" id="contactForm" novalidate>
+        <div class="field"><label for="cName">Tu nombre (opcional)</label><input class="input" id="cName" maxlength="80"></div>
+        <div class="field"><label for="cMsg">Mensaje</label><textarea class="input" id="cMsg" maxlength="1000" placeholder="Escribe aquí tu consulta…"></textarea></div>
+        <p class="error-msg" id="cErr"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-success" type="button" id="cWhats">💬 Enviar por WhatsApp</button>
+          <button class="btn btn-primary" type="button" id="cMail">✉️ Enviar por correo</button>
+        </div>
+        <small style="color:var(--muted)">Se abrirá WhatsApp o tu aplicación de correo con el mensaje listo para enviar.</small>
+      </form>
+      <div class="card info-card">
+        <h3>📇 Datos de contacto</h3>
+        <ul>
+          <li>✉️ <a data-bind="email" data-href="mailto" href="mailto:Mavrelishka@gmail.com">Mavrelishka@gmail.com</a></li>
+          <li>💬 <a data-bind="phone" data-href="wa" href="https://wa.me/18095631663" target="_blank" rel="noopener">+1 809 563 1663</a></li>
+          <li>📍 <span data-bind="location">Santo Domingo, República Dominicana</span></li>
+        </ul>
+        <h3 style="margin-top:16px">🕘 Horarios</h3>
+        <ul data-bind-list="hours"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PANEL DE ADMINISTRACIÓN (solo visible con sesión de administrador)
+     ===================================================================== -->
+<section id="admin" class="admin-section hidden" aria-label="Panel de administración">
+  <div class="container">
+    <div class="admin-head">
+      <h2>🛡️ Panel de administración</h2>
+      <button class="btn btn-danger btn-sm" type="button" id="adminLogout">Cerrar sesión administrativa</button>
+    </div>
+    <div class="notice warn">⚠️ Modo demostración escolar: los datos y la contraseña se guardan solo en este navegador (localStorage). No es una seguridad real ni se sincroniza entre dispositivos.</div>
+    <div class="tabs" role="tablist" id="adminTabs">
+      <button class="tab active" data-tab="resumen" type="button">Resumen</button>
+      <button class="tab" data-tab="productos" type="button">Productos</button>
+      <button class="tab" data-tab="form" type="button" id="tabFormBtn">Agregar producto</button>
+      <button class="tab" data-tab="pedidos" type="button">Pedidos</button>
+      <button class="tab" data-tab="negocio" type="button">Información del negocio</button>
+      <button class="tab" data-tab="config" type="button">Configuración</button>
+      <button class="tab" data-tab="papelera" type="button">Papelera</button>
+    </div>
+
+    <!-- Resumen del inventario -->
+    <div class="tab-panel" data-panel="resumen">
+      <div class="stats" id="adminStats"></div>
+      <div class="card panel"><h3>Productos y unidades por categoría</h3><div class="bars" id="adminBars"></div></div>
+      <div class="card panel" style="margin-top:18px"><h3>Productos con pocas existencias o agotados</h3><div class="table-scroll" id="lowStockTable"></div></div>
+    </div>
+
+    <!-- Gestión de productos -->
+    <div class="tab-panel hidden" data-panel="productos">
+      <div class="card panel">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:end">
+          <div class="field" style="flex:1;min-width:200px"><label for="aSearch">Buscar</label><input class="input" id="aSearch" type="search" placeholder="Nombre del producto"></div>
+          <div class="field" style="min-width:200px"><label for="aCat">Categoría</label><select class="input" id="aCat"></select></div>
+          <button class="btn btn-secondary" type="button" id="aNewBtn">+ Agregar producto</button>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:0">Puedes cambiar el precio y las existencias directamente en la tabla (se guarda al salir del campo). Usa “Editar” para cambiar todo lo demás.</p>
+        <div class="table-scroll"><table class="tbl" id="aTable"></table></div>
+      </div>
+    </div>
+
+    <!-- Formulario agregar / editar -->
+    <div class="tab-panel hidden" data-panel="form">
+      <form class="card panel" id="pForm" novalidate>
+        <h3 id="pFormTitle">Agregar producto</h3>
+        <input type="hidden" id="pId">
+        <div class="form-grid">
+          <div class="field"><label for="pName">Nombre del producto *</label><input class="input" id="pName" maxlength="80" required></div>
+          <div class="field"><label for="pCat">Categoría *</label><select class="input" id="pCat"></select></div>
+          <div class="field full"><label for="pDesc">Descripción</label><textarea class="input" id="pDesc" maxlength="300"></textarea></div>
+          <div class="field"><label for="pPrice">Precio de venta (RD$) *</label><input class="input" id="pPrice" type="number" min="0" step="0.01" required></div>
+          <div class="field"><label for="pStock">Cantidad disponible *</label><input class="input" id="pStock" type="number" min="0" step="1" required></div>
+          <div class="field"><label for="pStatus">Estado de disponibilidad</label>
+            <select class="input" id="pStatus"><option value="auto">Según inventario</option><option value="soldout">Marcar como agotado</option></select></div>
+          <div class="field" style="justify-content:end"><label class="check"><input type="checkbox" id="pFeatured"> Marcar como destacado</label></div>
+          <div class="field full">
+            <label for="pImg">Imagen del producto</label>
+            <div class="preview">
+              <img id="pPreview" alt="Vista previa de la imagen del producto">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <input class="input" id="pImg" type="file" accept="image/*">
+                <button class="btn btn-ghost btn-sm" type="button" id="pImgReset">Usar ilustración predeterminada</button>
+                <small style="color:var(--muted)">La imagen se reduce automáticamente para ahorrar espacio.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="error-msg" id="pErr"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-success" type="submit" id="pSubmit">Guardar producto</button>
+          <button class="btn btn-ghost" type="button" id="pCancel">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Pedidos -->
+    <div class="tab-panel hidden" data-panel="pedidos">
+      <div class="card panel">
+        <h3>Registro de pedidos</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:0">El estado refleja solo la solicitud o preparación del pedido. No hay pagos registrados porque no existe pasarela de pago. Al cancelar un pedido real, sus unidades regresan al inventario.</p>
+        <div class="table-scroll"><table class="tbl" id="ordersTable"></table></div>
+      </div>
+    </div>
+
+    <!-- Información del negocio -->
+    <div class="tab-panel hidden" data-panel="negocio">
+      <form class="card panel" id="bizForm" novalidate>
+        <h3>Información del negocio</h3>
+        <div class="form-grid">
+          <div class="field"><label for="bName">Nombre del negocio</label><input class="input" id="bName" maxlength="40"></div>
+          <div class="field"><label for="bSlogan">Eslogan</label><input class="input" id="bSlogan" maxlength="80"></div>
+          <div class="field full"><label for="bDesc">Descripción (portada)</label><textarea class="input" id="bDesc" maxlength="400"></textarea></div>
+          <div class="field full"><label for="bAbout">Quiénes somos</label><textarea class="input" id="bAbout" maxlength="900"></textarea></div>
+          <div class="field full"><label for="bMission">Misión</label><textarea class="input" id="bMission" maxlength="400"></textarea></div>
+          <div class="field full"><label for="bVision">Visión</label><textarea class="input" id="bVision" maxlength="400"></textarea></div>
+          <div class="field"><label for="bEmail">Correo electrónico</label><input class="input" id="bEmail" type="email" maxlength="80"></div>
+          <div class="field"><label for="bPhone">Teléfono / WhatsApp</label><input class="input" id="bPhone" maxlength="30"></div>
+          <div class="field"><label for="bLocation">Ubicación</label><input class="input" id="bLocation" maxlength="100"></div>
+          <div class="field"><label for="bAddress">Dirección exacta</label><input class="input" id="bAddress" maxlength="150"></div>
+          <div class="field full"><label for="bHours">Horarios (una línea por día o grupo de días)</label><textarea class="input" id="bHours" rows="4"></textarea></div>
+          <div class="field full"><label>Colores principales</label>
+            <div class="color-row">
+              <label class="field"><span style="font-size:.8rem;font-weight:800">Azul</span><input type="color" id="cBlue"></label>
+              <label class="field"><span style="font-size:.8rem;font-weight:800">Morado</span><input type="color" id="cPurple"></label>
+              <label class="field"><span style="font-size:.8rem;font-weight:800">Verde</span><input type="color" id="cGreen"></label>
+              <label class="field"><span style="font-size:.8rem;font-weight:800">Turquesa</span><input type="color" id="cTeal"></label>
+            </div></div>
+        </div>
+        <p class="error-msg" id="bErr"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-success" type="submit">Guardar cambios</button>
+          <button class="btn btn-ghost" type="button" id="bColorsReset">Restablecer colores originales</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Configuración -->
+    <div class="tab-panel hidden" data-panel="config">
+      <div class="grid grid-3">
+        <form class="card panel" id="pwForm" novalidate>
+          <h3>Cambiar contraseña</h3>
+          <div class="field"><label for="pwOld">Contraseña actual</label><input class="input" id="pwOld" type="password" autocomplete="current-password"></div>
+          <div class="field" style="margin-top:10px"><label for="pwNew">Nueva contraseña (mín. 8 caracteres)</label><input class="input" id="pwNew" type="password" autocomplete="new-password"></div>
+          <div class="field" style="margin-top:10px"><label for="pwNew2">Repetir nueva contraseña</label><input class="input" id="pwNew2" type="password" autocomplete="new-password"></div>
+          <p class="error-msg" id="pwErr"></p>
+          <button class="btn btn-secondary" type="submit">Actualizar contraseña</button>
+          <div class="warn-box">La contraseña se guarda en este navegador. Cualquiera con acceso al código o al almacenamiento del navegador podría verla.</div>
+        </form>
+        <div class="card panel">
+          <h3>Almacenamiento</h3>
+          <p id="storageInfo" style="color:var(--muted)"></p>
+          <div class="bar" style="height:16px"><span id="storageBar" style="width:0"></span></div>
+          <p style="font-size:.85rem;color:var(--muted)">Los navegadores suelen permitir unos 5 MB por página. Las imágenes subidas son lo que más espacio ocupa.</p>
+        </div>
+        <div class="card panel">
+          <h3>Datos de demostración</h3>
+          <p style="color:var(--muted);font-size:.9rem">Restaura los 60 productos, el inventario de ejemplo, la información del negocio y los pedidos de ejemplo. Se borrarán tus cambios (la contraseña se conserva).</p>
+          <button class="btn btn-danger" type="button" id="resetDemo">Restaurar datos de demostración</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Papelera -->
+    <div class="tab-panel hidden" data-panel="papelera">
+      <div class="card panel">
+        <h3>Productos eliminados</h3>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:0">Los productos eliminados se guardan aquí y pueden restaurarse.</p>
+        <div class="table-scroll"><table class="tbl" id="trashTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- =====================================================================
+     PIE DE PÁGINA
+     ===================================================================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo" data-bind="name">MAVRELISHKA</div>
+        <p style="margin:4px 0 12px;font-weight:700" data-bind="slogan">Tu creatividad comienza aquí</p>
+        <p style="font-size:.9rem">Papelería y Creaciones Personalizadas.<br>Todos los precios están expresados en pesos dominicanos (RD$).</p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#servicios">Servicios personalizados</a></li>
+          <li><a href="#informacion">Información del negocio</a></li>
+          <li><a href="#integrantes">Integrantes y aportes al proyecto</a></li>
+          <li><a href="#carrito">Carrito de compras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a data-bind="email" data-href="mailto" href="mailto:Mavrelishka@gmail.com">Mavrelishka@gmail.com</a></li>
+          <li><a data-bind="phone" data-href="wa" href="https://wa.me/18095631663" target="_blank" rel="noopener">+1 809 563 1663</a></li>
+          <li data-bind="location">Santo Domingo, República Dominicana</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horarios</h4>
+        <ul data-bind-list="hours"></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="thanks">Gracias por apoyar la creatividad y los pequeños negocios. En <span data-bind="name">MAVRELISHKA</span> hacemos que tus ideas cobren vida.</p>
+      <p style="margin:0">© <span id="year"></span> <span data-bind="name">MAVRELISHKA</span> · Proyecto escolar · Precios en RD$ · Imágenes ilustrativas.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     MODALES: inicio de sesión y finalizar pedido
+     ===================================================================== -->
+<div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+    <div id="loginChoose">
+      <h2 id="loginTitle" style="color:var(--purple)">Bienvenido/a a <span data-bind="name">MAVRELISHKA</span></h2>
+      <p style="color:var(--muted);margin:0" id="loginState">Elige cómo deseas entrar.</p>
+      <div class="login-options">
+        <div class="login-opt">
+          <div class="ic" style="background:var(--green-soft);color:var(--green)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+          <strong>Cliente</strong>
+          <p>Sin contraseña ni registro. Explora, agrega al carrito y prepara tu pedido.</p>
+          <button class="btn btn-success btn-block" type="button" id="enterClient">Entrar como cliente</button>
+        </div>
+        <div class="login-opt">
+          <div class="ic" style="background:var(--purple-soft);color:var(--purple)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+          <strong>Administrador</strong>
+          <p>Gestiona productos, precios, inventario y pedidos.</p>
+          <button class="btn btn-secondary btn-block" type="button" id="enterAdmin">Entrar como administrador</button>
+        </div>
+      </div>
+      <button class="btn btn-danger btn-block hidden" type="button" id="logoutFromModal" style="margin-top:14px">Cerrar sesión administrativa</button>
+    </div>
+    <form id="loginAdmin" class="hidden" novalidate>
+      <h2 style="color:var(--purple)">Acceso de administrador</h2>
+      <div class="field"><label for="adminPass">Contraseña administrativa</label><input class="input" id="adminPass" type="password" autocomplete="current-password"></div>
+      <p id="passHint" style="margin:8px 0 0;font-weight:800;color:var(--purple);background:var(--purple-soft);padding:8px 12px;border-radius:10px">Contraseña: <span id="passHintValue" style="font-family:monospace;user-select:all">MavreL!ska_67#Az</span></p>
+      <p class="error-msg" id="loginErr" role="alert"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-secondary" type="submit">Entrar</button>
+        <button class="btn btn-ghost" type="button" id="loginBack">Volver</button>
+      </div>
+      <div class="warn-box">⚠️ Demostración escolar: esta contraseña se verifica con JavaScript en el navegador y puede descubrirse inspeccionando el código o el almacenamiento. No es seguridad real. Para un negocio real se necesita autenticación en un servidor.</div>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-box wide">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+    <div id="coContent"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   MAVRELISHKA — Lógica de la tienda
+   Todo se guarda en localStorage (solo en este navegador).
+   ===================================================================== */
+
+/* ---------- 1. Constantes y configuración ---------- */
+const STORE_KEY = 'mavrelishka_tienda_v1';   // clave de almacenamiento
+const DEFAULT_PASSWORD = 'MavreL!ska_67#Az';  // contraseña inicial (solo demostración)
+const LOW_STOCK = 5;                          // "últimas unidades" cuando hay 5 o menos
+const ORIGINAL_COLORS = { blue:'#2D6CDF', purple:'#7E57C2', green:'#2EAD6B', teal:'#17B8B0' };
+const ORDER_STATES = ['Pendiente','En preparación','Completado','Cancelado'];
+
+const CATEGORIES = [
+  'Útiles escolares básicos','Colores, pintura y dibujo','Manualidades y papeles especiales',
+  'Materiales para maquetas','Plastilina, foami moldeable y modelado','Materiales para profesores y centros educativos',
+  'Artículos de oficina','Papelería bonita y estética','Productos por temporadas',
+  'Materiales para ferias científicas y exposiciones','Productos infantiles y educativos','Productos diferentes y kits creativos'
+];
+const CAT_ICON = ['✏️','🎨','✂️','🏡','🖐️','🍎','📎','🌸','🎉','🔬','🧸','🎁'];
+const CAT_BG = ['#E3EDFF','#F1E8FF','#E2F7F5','#FFF1E0','#FDE8F1','#E6F6EA','#EEF1F6','#FBEAF6','#FFF4D6','#E5F3FF','#FFEFE6','#EDE7FF'];
+
+/* ---------- 2. Catálogo inicial: [nombre, precio, existencias de ejemplo, descripción] ---------- */
+const CATALOG = [
+  [['Lápiz de grafito',15,50,'Para escribir, dibujar y realizar ejercicios.'],
+   ['Lapicero azul',25,40,'Para tomar apuntes, completar tareas y escribir documentos.'],
+   ['Borrador blanco',20,35,'Elimina trazos de lápiz sin maltratar demasiado el papel.'],
+   ['Cuaderno de 200 páginas',150,20,'Ideal para materias escolares y apuntes diarios.'],
+   ['Sacapuntas con depósito',60,18,'Afila lápices y recoge las virutas para mantener limpio el estuche.']],
+  [['Caja de 12 lápices de colores',150,15,'Colores básicos para dibujos y actividades escolares.'],
+   ['Paquete de 24 marcadores',200,12,'Marcadores de diferentes colores para ilustrar y decorar.'],
+   ['Témperas de 6 colores',180,10,'Pinturas para trabajos escolares y manualidades.'],
+   ['Acuarelas de 12 colores',125,9,'Pinturas que se activan con agua y permiten crear efectos suaves.'],
+   ['Set de 6 pinceles',125,11,'Pinceles de distintos tamaños para pintar detalles y superficies.']],
+  [['Paquete de 5 hojas de foami',75,25,'Láminas suaves y flexibles para figuras y decoraciones.'],
+   ['Cartulina de color',35,40,'Hoja resistente para carteles, portadas y exposiciones.'],
+   ['Papel crepé',25,30,'Papel arrugado y flexible para flores y adornos.'],
+   ['Escarcha en paquete',50,22,'Brillantina para decorar tarjetas y proyectos.'],
+   ['Paquete de limpiapipas',125,14,'Alambres flexibles recubiertos de fibras para crear figuras y formas.']],
+  [['Lámina de cartón piedra',125,12,'Base firme para construir paredes, edificios y estructuras.'],
+   ['Lámina de cartón pluma',300,3,'Panel ligero y rígido para presentaciones y maquetas.'],
+   ['Paquete de palitos de madera',85,20,'Para construir puentes, casas, cercas y otras estructuras.'],
+   ['Árboles miniatura',175,10,'Figuras decorativas para representar parques, bosques y paisajes.'],
+   ['Césped decorativo para maquetas',200,8,'Material que simula hierba en terrenos y paisajes a escala.']],
+  [['Plastilina escolar',85,25,'Masa moldeable para crear figuras sin necesidad de hornear.'],
+   ['Foami moldeable',175,12,'Material ligero para crear flores, personajes y adornos.'],
+   ['Arcilla de secado al aire',250,7,'Masa que endurece al secarse, ideal para figuras decorativas.'],
+   ['Moldes de silicona',175,6,'Moldes con diferentes formas para crear figuras y relieves.'],
+   ['Herramientas plásticas de modelado',150,9,'Instrumentos para dar forma, marcar y alisar la masa.']],
+  [['Papelógrafo',60,30,'Hoja grande para exposiciones, talleres y presentaciones.'],
+   ['Letras de foami',125,15,'Letras recortadas para murales, títulos y carteles escolares.'],
+   ['Lámina educativa',125,14,'Material visual con contenidos como el cuerpo humano, mapas o tablas.'],
+   ['Set de sellos para profesores',175,6,'Sellos para marcar tareas y ofrecer comentarios de evaluación.'],
+   ['Pegatinas de estrellas',85,30,'Stickers para premiar el esfuerzo y decorar actividades.']],
+  [['Resma de papel bond',400,10,'Paquete de 500 hojas para imprimir y fotocopiar documentos.'],
+   ['Grapadora pequeña',200,8,'Une hojas con grapas para organizar documentos.'],
+   ['Caja de clips',60,25,'Mantiene varias hojas juntas sin perforarlas.'],
+   ['Notas adhesivas',125,20,'Papelitos para recordatorios, marcas y mensajes breves.'],
+   ['Calculadora básica',350,5,'Permite realizar operaciones matemáticas cotidianas.']],
+  [['Agenda decorada',400,6,'Para organizar tareas, compromisos y fechas importantes.'],
+   ['Set de resaltadores pastel',275,10,'Marcadores de tonos suaves para destacar información.'],
+   ['Washi tape',85,24,'Cinta decorativa para personalizar cuadernos y agendas.'],
+   ['Paquete de stickers',125,20,'Pegatinas con ilustraciones para decorar apuntes y libretas.'],
+   ['Libreta de diseño bonito',200,12,'Cuaderno pequeño con portada decorativa para notas personales.']],
+  [['Stickers de San Valentín',85,15,'Pegatinas de corazones y otros motivos para actividades de febrero.'],
+   ['Banderita dominicana',60,30,'Para decorar proyectos escolares y actividades patrióticas.'],
+   ['Decoraciones de Halloween',175,8,'Paquete de figuras y adornos temáticos para octubre.'],
+   ['Papel navideño decorativo',75,20,'Papel con diseños festivos para proyectos y decoraciones.'],
+   ['Tarjeta de graduación',125,0,'Tarjeta para felicitar a estudiantes que terminan una etapa escolar.']],
+  [['Bola de poliestireno',60,30,'Para representar planetas, células y modelos tridimensionales.'],
+   ['Tubos de cartón, paquete',100,12,'Para construir estructuras y prototipos escolares.'],
+   ['Lámina de acetato',50,25,'Hoja transparente para diagramas, modelos y superposiciones.'],
+   ['Letras adhesivas',125,15,'Para colocar títulos y nombres en carteles y exposiciones.'],
+   ['Kit básico de proyecto científico',400,4,'Selección de materiales escolares para preparar una actividad experimental sencilla.']],
+  [['Libro para colorear',125,18,'Libro con dibujos para colorear y practicar la creatividad.'],
+   ['Rompecabezas infantil',250,8,'Juego para desarrollar la concentración y el reconocimiento de formas.'],
+   ['Pintura lavable infantil',175,10,'Pintura fácil de limpiar, adecuada para actividades artísticas infantiles según su etiqueta.'],
+   ['Set de sellos infantiles',200,9,'Sellos con animales, figuras y personajes para decorar dibujos.'],
+   ['Tarjetas educativas',175,12,'Tarjetas ilustradas para aprender letras, números, colores y vocabulario.']],
+  [['Kit para decorar cuadernos',350,7,'Incluye stickers, cinta decorativa, marcadores y otros adornos.'],
+   ['Kit para hacer pulseras',400,6,'Incluye cuentas, hilo y accesorios para crear pulseras.'],
+   ['Kit de lettering',450,5,'Incluye marcadores, libreta y materiales básicos para practicar letras decorativas.'],
+   ['Kit de journaling',500,4,'Incluye libreta, stickers, notas adhesivas y cintas decorativas.'],
+   ['Kit de manualidades infantiles',350,9,'Incluye papeles, pegamento, figuras y materiales para actividades creativas.']]
+];
+const FEATURED_INDEX = [3,5,6,10,35,37,56,58]; // productos destacados por defecto
+
+const DEFAULT_SETTINGS = {
+  name:'MAVRELISHKA',
+  slogan:'Tu creatividad comienza aquí',
+  description:'Útiles escolares, materiales artísticos, artículos de oficina y creaciones personalizadas hechas con cariño en Santo Domingo.',
+  about:'MAVRELISHKA es un negocio dedicado a la venta de útiles escolares, materiales de oficina y artículos de papelería. También ofrecemos servicios personalizados, como cartulinas decoradas, cartas creativas, maquetas y otros proyectos escolares. Nuestro objetivo es brindar productos de calidad, precios accesibles y diseños originales que ayuden a nuestros clientes a expresar su creatividad.',
+  mission:'Ofrecer materiales y creaciones personalizadas que satisfagan las necesidades escolares, artísticas y personales de nuestros clientes.',
+  vision:'Convertirnos en una papelería reconocida por nuestra creatividad, responsabilidad y buen servicio.',
+  email:'Mavrelishka@gmail.com',
+  phone:'+1 809 563 1663',
+  location:'Santo Domingo, República Dominicana',
+  address:'pendiente de definir',
+  hours:['Lunes: cerrado','Martes a viernes: 8:00 a. m. a 6:00 p. m.','Sábados: 9:00 a. m. a 2:00 p. m.','Domingos: 8:00 a. m. a 12:00 p. m.'],
+  colors:{...ORIGINAL_COLORS}
+};
+
+/* ---------- 3. Ilustraciones de productos (SVG propio para cada artículo) ---------- */
+const F = 'font-family="Arial,Helvetica,sans-serif"';
+function starPts(cx,cy,r,ri){ ri=ri||r*.45; let p=[]; for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2, rr=i%2?ri:r; p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1));} return p.join(' '); }
+function star(cx,cy,r,f){ return `<polygon points="${starPts(cx,cy,r)}" fill="${f}"/>`; }
+function heart(x,y,s,f){ return `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6C0-2 10-2 10 4c0-6 10-6 10 2 0 7-10 12-10 14C10 18 0 13 0 6z" fill="${f}"/>`; }
+function svgWrap(inner,bg){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="${bg}"/><circle cx="22" cy="22" r="5" fill="#fff" opacity=".85"/><circle cx="220" cy="160" r="7" fill="#fff" opacity=".7"/><polygon points="${starPts(214,24,7)}" fill="#fff" opacity=".9"/>${inner}</svg>`;
+}
+const PAL = ['#E53935','#FB8C00','#FDD835','#43A047','#1E88E5','#8E24AA','#F06292','#00ACC1','#6D4C41','#212121','#7CB342','#3949AB'];
+
+const ART = [
+/* 1 Lápiz de grafito */ ()=>`<g transform="rotate(-28 120 90)"><rect x="42" y="78" width="128" height="24" fill="#F7C948"/><rect x="42" y="78" width="128" height="8" fill="#FBDA70"/><rect x="30" y="78" width="14" height="24" fill="#B8BEC9"/><rect x="16" y="78" width="16" height="24" rx="6" fill="#F48FB1"/><polygon points="170,78 202,90 170,102" fill="#F3D7A8"/><polygon points="192,86 202,90 192,94" fill="#333"/></g><path d="M40 150q20-12 40 0t40 0" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+/* 2 Lapicero azul */ ()=>`<g transform="rotate(-25 120 90)"><rect x="30" y="80" width="150" height="20" rx="10" fill="#2D6CDF"/><rect x="30" y="80" width="56" height="20" rx="10" fill="#1E4FAE"/><rect x="42" y="72" width="40" height="6" rx="3" fill="#1E4FAE"/><polygon points="180,82 206,90 180,98" fill="#C9D3E3"/><circle cx="205" cy="90" r="2.5" fill="#1E4FAE"/></g><path d="M50 155c15-15 25 10 40-5s25 8 45-6" stroke="#2D6CDF" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+/* 3 Borrador blanco */ ()=>`<g transform="rotate(-12 120 95)"><rect x="55" y="62" width="130" height="58" rx="12" fill="#fff" stroke="#D6DBE6" stroke-width="3"/><rect x="98" y="59" width="56" height="64" fill="#5B8DEF"/><text x="126" y="96" font-size="13" text-anchor="middle" fill="#fff" ${F} font-weight="bold">ERASER</text></g><circle cx="70" cy="145" r="3" fill="#ccc"/><circle cx="82" cy="150" r="2" fill="#ccc"/><circle cx="60" cy="152" r="2.5" fill="#ccc"/>`,
+/* 4 Cuaderno 200 págs */ ()=>`<rect x="68" y="25" width="116" height="135" rx="8" fill="#7E57C2"/><rect x="74" y="25" width="110" height="135" rx="8" fill="#9575CD"/>${[38,56,74,92,110,128,146].map(y=>`<circle cx="70" cy="${y}" r="5" fill="none" stroke="#555" stroke-width="2.5"/>`).join('')}<rect x="98" y="60" width="66" height="40" rx="6" fill="#fff"/><text x="131" y="78" font-size="14" text-anchor="middle" ${F} font-weight="bold" fill="#7E57C2">200</text><text x="131" y="93" font-size="10" text-anchor="middle" ${F} fill="#7E57C2">páginas</text>`,
+/* 5 Sacapuntas con depósito */ ()=>`<rect x="72" y="80" width="96" height="72" rx="16" fill="#17B8B0" opacity=".55"/><rect x="72" y="80" width="96" height="72" rx="16" fill="none" stroke="#0E8F89" stroke-width="3"/><rect x="90" y="56" width="60" height="38" rx="8" fill="#0E8F89"/><circle cx="120" cy="75" r="9" fill="#063F3C"/><path d="M85 130q8-10 16 0t16 0t16 0t16 0" stroke="#D9A066" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="rotate(-35 120 75)"><rect x="128" y="69" width="70" height="12" fill="#F7C948"/><polygon points="128,69 116,75 128,81" fill="#F3D7A8"/></g>`,
+/* 6 Caja 12 lápices de colores */ ()=>`${PAL.map((c,i)=>{const x=46+i*13,h=40+(i%3)*10;return `<rect x="${x}" y="${108-h}" width="11" height="${h+20}" fill="${c}"/><polygon points="${x},${108-h} ${x+5.5},${96-h} ${x+11},${108-h}" fill="#F3D7A8"/><polygon points="${x+3.5},${100.5-h} ${x+5.5},${96-h} ${x+7.5},${100.5-h}" fill="${c}"/>`}).join('')}<rect x="38" y="112" width="166" height="50" rx="6" fill="#2D6CDF"/><text x="121" y="143" font-size="16" text-anchor="middle" fill="#fff" ${F} font-weight="bold">12 colores</text>`,
+/* 7 Paquete 24 marcadores */ ()=>`${PAL.map((c,i)=>{const x=34+i*15;return `<rect x="${x}" y="40" width="12" height="18" rx="3" fill="${c}"/><rect x="${x}" y="58" width="12" height="70" rx="3" fill="#fff" stroke="#ddd"/><rect x="${x}" y="105" width="12" height="8" fill="${c}"/>`}).join('')}<rect x="28" y="125" width="186" height="34" rx="8" fill="#7E57C2"/><text x="121" y="148" font-size="15" text-anchor="middle" fill="#fff" ${F} font-weight="bold">24 marcadores</text>`,
+/* 8 Témperas 6 colores */ ()=>`${['#E53935','#FDD835','#1E88E5','#43A047','#FB8C00','#8E24AA'].map((c,i)=>{const x=50+(i%3)*50,y=i<3?38:100;return `<rect x="${x}" y="${y}" width="40" height="12" rx="3" fill="#fff" stroke="#ccc"/><rect x="${x+2}" y="${y+12}" width="36" height="34" rx="6" fill="${c}"/><rect x="${x+2}" y="${y+12}" width="36" height="10" fill="#fff" opacity=".35"/>`}).join('')}`,
+/* 9 Acuarelas 12 */ ()=>`<rect x="28" y="48" width="184" height="90" rx="14" fill="#fff" stroke="#D6DBE6" stroke-width="3"/>${PAL.map((c,i)=>`<ellipse cx="${50+(i%6)*28}" cy="${i<6?75:110}" rx="11" ry="9" fill="${c}"/>`).join('')}<g transform="rotate(-12 120 160)"><rect x="60" y="152" width="110" height="7" rx="3" fill="#C58B4E"/><rect x="170" y="151" width="14" height="9" fill="#BFC5D0"/><path d="M184 151q14 4 0 9z" fill="#1E88E5"/></g>`,
+/* 10 Set 6 pinceles */ ()=>`${[0,1,2,3,4,5].map(i=>`<g transform="rotate(${-30+i*12} 120 165)"><rect x="117" y="60" width="6" height="95" rx="3" fill="${['#C58B4E','#E53935','#1E88E5','#43A047','#FB8C00','#8E24AA'][i]}"/><rect x="116" y="48" width="8" height="14" fill="#BFC5D0"/><path d="M116 48q4 -${10+i*2} 8 0z" fill="#333"/></g>`).join('')}`,
+/* 11 Foami 5 hojas */ ()=>`${['#43A047','#FDD835','#1E88E5','#F06292','#8E24AA'].map((c,i)=>`<rect x="${60+i*8}" y="${40+i*10}" width="110" height="80" rx="6" fill="${c}" transform="rotate(${-10+i*5} 120 90)"/>`).join('')}${star(150,110,14,'#fff')}`,
+/* 12 Cartulina de color */ ()=>`<path d="M45 30h150v120l-28 20H45z" fill="#F06292"/><path d="M195 150l-28 20v-20z" fill="#C2185B"/><rect x="62" y="50" width="70" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="62" y="66" width="110" height="6" rx="3" fill="#fff" opacity=".4"/>`,
+/* 13 Papel crepé */ ()=>`<rect x="60" y="40" width="70" height="100" rx="10" fill="#26C6DA"/>${[50,60,70,80,90,100,110,120,130].map(y=>`<path d="M60 ${y}q5 3 10 0t10 0t10 0t10 0t10 0t10 0t10 0" stroke="#0097A7" stroke-width="1.5" fill="none"/>`).join('')}<path d="M130 70q30 10 25 40t30 45" stroke="#26C6DA" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="95" cy="40" rx="35" ry="8" fill="#80DEEA"/>`,
+/* 14 Escarcha */ ()=>`<path d="M80 40h80l10 110H70z" fill="#fff" opacity=".7" stroke="#B0BEC5" stroke-width="2"/><path d="M76 90h88l6 60H70z" fill="#B39DDB"/>${[[90,110],[110,125],[130,105],[150,130],[100,140],[140,145]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}${star(185,55,12,'#FDD835')}${star(55,70,9,'#F06292')}${star(195,120,7,'#7E57C2')}<rect x="78" y="34" width="84" height="10" rx="3" fill="#7E57C2"/>`,
+/* 15 Limpiapipas */ ()=>`${['#E53935','#FDD835','#1E88E5','#43A047','#8E24AA','#FB8C00'].map((c,i)=>`<path d="M40 ${45+i*18}q30-20 60 0t60 0t40 0" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 2"/><path d="M40 ${45+i*18}q30-20 60 0t60 0t40 0" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}`,
+/* 16 Cartón piedra */ ()=>`<rect x="35" y="45" width="170" height="100" rx="4" fill="#A1887F" transform="rotate(-6 120 95)"/><g stroke="#8D6E63" stroke-width="2" transform="rotate(-6 120 95)"><path d="M50 70h140M50 95h140M50 120h140"/></g><rect x="88" y="78" width="60" height="45" fill="#BCAAA4"/><polygon points="82,80 118,55 154,80" fill="#8D6E63"/><rect x="110" y="100" width="14" height="23" fill="#6D4C41"/>`,
+/* 17 Cartón pluma */ ()=>`<g transform="rotate(-8 120 90)"><rect x="50" y="40" width="140" height="100" rx="3" fill="#fff" stroke="#CFD8DC" stroke-width="2"/><rect x="190" y="40" width="10" height="100" fill="#ECEFF1"/><rect x="190" y="40" width="10" height="100" fill="none" stroke="#CFD8DC"/><rect x="195" y="40" width="1" height="100" fill="#B0BEC5"/><rect x="65" y="58" width="80" height="10" rx="4" fill="#2D6CDF"/><rect x="65" y="78" width="110" height="6" rx="3" fill="#B0BEC5"/><rect x="65" y="92" width="95" height="6" rx="3" fill="#B0BEC5"/><circle cx="160" cy="118" r="10" fill="#17B8B0"/></g>`,
+/* 18 Palitos de madera */ ()=>`${[0,1,2,3,4,5,6].map(i=>`<rect x="${70+i*14}" y="35" width="11" height="90" rx="5.5" fill="${i%2?'#E0B072':'#D7A15E'}" transform="rotate(${-8+i*3} 120 80)"/>`).join('')}<rect x="66" y="74" width="110" height="10" fill="#E53935" opacity=".85"/><g fill="#D7A15E"><rect x="40" y="130" width="8" height="34" rx="4"/><rect x="70" y="130" width="8" height="34" rx="4"/><rect x="100" y="130" width="8" height="34" rx="4"/><rect x="32" y="140" width="84" height="6" rx="3"/><rect x="32" y="152" width="84" height="6" rx="3"/></g>`,
+/* 19 Árboles miniatura */ ()=>`<rect x="30" y="140" width="180" height="16" rx="8" fill="#8BC34A"/>${[[70,1],[120,1.3],[170,.9]].map(([x,s])=>`<rect x="${x-4}" y="${140-30*s}" width="8" height="${30*s}" fill="#795548"/><circle cx="${x}" cy="${140-48*s}" r="${24*s}" fill="#43A047"/><circle cx="${x-12*s}" cy="${140-36*s}" r="${16*s}" fill="#66BB6A"/><circle cx="${x+12*s}" cy="${140-38*s}" r="${15*s}" fill="#2E7D32"/>`).join('')}`,
+/* 20 Césped decorativo */ ()=>`<path d="M30 140l20-60h140l20 60z" fill="#7CB342"/><path d="M30 140h180v14H30z" fill="#558B2F"/>${Array.from({length:22},(_,i)=>`<path d="M${45+i*7} ${130-(i%3)*12}l-3 -12M${47+i*7} ${132-(i%4)*10}l3 -10" stroke="#33691E" stroke-width="2" stroke-linecap="round"/>`).join('')}<circle cx="150" cy="100" r="4" fill="#FDD835"/><circle cx="90" cy="112" r="4" fill="#F06292"/>`,
+/* 21 Plastilina escolar */ ()=>`${['#E53935','#FDD835','#1E88E5','#43A047','#FB8C00','#8E24AA'].map((c,i)=>`<rect x="${42+i*27}" y="50" width="22" height="70" rx="5" fill="${c}"/><rect x="${42+i*27}" y="50" width="22" height="8" rx="4" fill="#fff" opacity=".3"/>`).join('')}<path d="M50 145q20-15 40 0t40 0t40-5" stroke="#43A047" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="178" cy="139" r="3" fill="#212121"/>`,
+/* 22 Foami moldeable */ ()=>`${[0,72,144,216,288].map(a=>`<ellipse cx="120" cy="58" rx="20" ry="30" fill="#F06292" transform="rotate(${a} 120 88)"/>`).join('')}<circle cx="120" cy="88" r="16" fill="#FDD835"/><path d="M120 120v40" stroke="#43A047" stroke-width="6"/><ellipse cx="102" cy="145" rx="16" ry="7" fill="#66BB6A" transform="rotate(-30 102 145)"/><ellipse cx="45" cy="140" rx="18" ry="14" fill="#29B6F6"/><ellipse cx="195" cy="140" rx="16" ry="13" fill="#FFB74D"/>`,
+/* 23 Arcilla secado al aire */ ()=>`<rect x="35" y="90" width="90" height="60" rx="8" fill="#E7DCCD"/><rect x="35" y="90" width="90" height="16" rx="8" fill="#F3EBE0"/><text x="80" y="134" font-size="12" text-anchor="middle" ${F} font-weight="bold" fill="#8D6E63">ARCILLA</text><path d="M150 150h50l-6-40c10-6 8-22-4-24h-30c-12 2-14 18-4 24z" fill="#D7CCC8"/><path d="M152 118h46" stroke="#A1887F" stroke-width="3"/><ellipse cx="175" cy="86" rx="17" ry="5" fill="#BCAAA4"/>`,
+/* 24 Moldes de silicona */ ()=>`<rect x="35" y="45" width="170" height="95" rx="18" fill="#F48FB1"/><rect x="35" y="45" width="170" height="95" rx="18" fill="none" stroke="#EC407A" stroke-width="3"/>${star(75,92,22,'#EC407A')}${heart(104,76,1.6,'#EC407A')}<circle cx="172" cy="92" r="20" fill="#EC407A"/><circle cx="172" cy="92" r="10" fill="#F48FB1"/>`,
+/* 25 Herramientas de modelado */ ()=>`${[['#1E88E5','c'],['#43A047','s'],['#FB8C00','k'],['#8E24AA','b']].map(([c,t],i)=>{const x=60+i*38;let tip=t==='c'?`<circle cx="${x+5}" cy="34" r="9" fill="${c}"/>`:t==='s'?`<path d="M${x-4} 40l9-18 9 18z" fill="${c}"/>`:t==='k'?`<path d="M${x} 42q5-26 10 0z" fill="${c}"/>`:`<rect x="${x-4}" y="26" width="18" height="16" rx="3" fill="${c}"/>`;return `<rect x="${x}" y="40" width="10" height="110" rx="5" fill="${c}" opacity=".85"/>${tip}`}).join('')}`,
+/* 26 Papelógrafo */ ()=>`<path d="M80 165l25-120M160 165l-25-120M120 45v120" stroke="#8D6E63" stroke-width="5" stroke-linecap="round"/><rect x="55" y="22" width="130" height="105" rx="4" fill="#fff" stroke="#CFD8DC" stroke-width="2"/><rect x="50" y="18" width="140" height="10" rx="4" fill="#5D4037"/><path d="M75 105l25-25 20 15 30-35 20 15" stroke="#2D6CDF" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="72" y="40" width="60" height="8" rx="4" fill="#7E57C2"/>`,
+/* 27 Letras de foami */ ()=>`<text x="58" y="125" font-size="80" ${F} font-weight="900" fill="#E53935" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(-8 80 100)">A</text><text x="108" y="118" font-size="80" ${F} font-weight="900" fill="#1E88E5" stroke="#fff" stroke-width="4" paint-order="stroke">B</text><text x="160" y="128" font-size="80" ${F} font-weight="900" fill="#43A047" stroke="#fff" stroke-width="4" paint-order="stroke" transform="rotate(8 180 100)">C</text>`,
+/* 28 Lámina educativa */ ()=>`<rect x="40" y="20" width="160" height="140" rx="6" fill="#fff" stroke="#CFD8DC" stroke-width="2"/><rect x="40" y="20" width="160" height="22" rx="6" fill="#2D6CDF"/><text x="120" y="36" font-size="12" text-anchor="middle" fill="#fff" ${F} font-weight="bold">MAPA</text><circle cx="120" cy="98" r="48" fill="#81D4FA"/><path d="M90 80q10-15 25-8t10 18-18 12-17-22zM130 110q15-5 22 8t-12 20-10-28zM128 64q12-4 16 6t-10 8z" fill="#66BB6A"/><circle cx="120" cy="98" r="48" fill="none" stroke="#0288D1" stroke-width="2"/>`,
+/* 29 Sellos para profesores */ ()=>`${[[70,'#7E57C2'],[120,'#17B8B0'],[170,'#E53935']].map(([x,c])=>`<ellipse cx="${x}" cy="40" rx="11" ry="9" fill="${c}"/><rect x="${x-6}" y="44" width="12" height="26" fill="${c}"/><rect x="${x-18}" y="70" width="36" height="12" rx="3" fill="#455A64"/>`).join('')}<rect x="45" y="100" width="150" height="58" rx="6" fill="#fff" stroke="#E0E0E0"/>${star(75,129,16,'#7E57C2')}<text x="140" y="135" font-size="15" text-anchor="middle" fill="#E53935" ${F} font-weight="bold" transform="rotate(-6 140 130)">¡Excelente!</text>`,
+/* 30 Pegatinas de estrellas */ ()=>`<rect x="45" y="25" width="150" height="130" rx="10" fill="#fff" stroke="#E0E0E0" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>star(70+(i%4)*33,52+Math.floor(i/4)*38,14,['#FDD835','#FFB300','#FDD835','#F9A825'][i%4])).join('')}`,
+/* 31 Resma papel bond */ ()=>`<path d="M40 70l80-25 80 25v60l-80 25-80-25z" fill="#ECEFF1"/><path d="M40 70l80 25 80-25-80-25z" fill="#fff"/><path d="M120 95v60" stroke="#CFD8DC" stroke-width="2"/><path d="M40 100l80 25 80-25v18l-80 25-80-25z" fill="#2D6CDF"/><text x="80" y="122" font-size="14" ${F} font-weight="bold" fill="#fff" transform="rotate(17 80 118)">500</text><text x="160" y="120" font-size="11" ${F} font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(-17 160 118)">BOND</text>`,
+/* 32 Grapadora pequeña */ ()=>`<path d="M40 130h160v14a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z" fill="#37474F"/><path d="M50 128c0-30 20-50 60-55l90 0v14c0 20-10 41-30 41z" fill="#E53935"/><path d="M110 73h90v12h-90z" fill="#C62828"/><rect x="60" y="150" width="20" height="8" rx="2" fill="#90A4AE"/><path d="M160 158h30" stroke="#90A4AE" stroke-width="3"/><path d="M160 158v-6M190 158v-6" stroke="#90A4AE" stroke-width="3"/>`,
+/* 33 Caja de clips */ ()=>`<rect x="40" y="80" width="90" height="70" rx="6" fill="#17B8B0"/><rect x="40" y="80" width="90" height="16" rx="6" fill="#0E8F89"/><text x="85" y="128" font-size="15" text-anchor="middle" fill="#fff" ${F} font-weight="bold">CLIPS</text>${[['#9E9E9E',150,50],['#E53935',170,90],['#1E88E5',145,115],['#43A047',185,130]].map(([c,x,y])=>`<path d="M${x} ${y}v30a8 8 0 0 0 16 0V${y}a5 5 0 0 0-10 0v26" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(25 ${x} ${y})"/>`).join('')}`,
+/* 34 Notas adhesivas */ ()=>`<rect x="50" y="55" width="90" height="90" rx="4" fill="#81C784" transform="rotate(-10 95 100)"/><rect x="80" y="40" width="90" height="90" rx="4" fill="#F48FB1" transform="rotate(6 125 85)"/><rect x="100" y="60" width="90" height="90" rx="4" fill="#FFF176"/><path d="M100 60h90v14h-90z" fill="#FDD835"/><path d="M112 92h60M112 106h48M112 120h55" stroke="#9E9D24" stroke-width="3" stroke-linecap="round"/>`,
+/* 35 Calculadora básica */ ()=>`<rect x="75" y="20" width="92" height="145" rx="12" fill="#37474F"/><rect x="85" y="32" width="72" height="28" rx="4" fill="#C5E1A5"/><text x="152" y="53" font-size="16" text-anchor="end" ${F} font-weight="bold" fill="#33691E">1234</text>${Array.from({length:16},(_,i)=>`<rect x="${86+(i%4)*18}" y="${70+Math.floor(i/4)*22}" width="14" height="16" rx="3" fill="${i%4===3?'#FB8C00':'#ECEFF1'}"/>`).join('')}`,
+/* 36 Agenda decorada */ ()=>`<rect x="62" y="20" width="118" height="145" rx="10" fill="#7E57C2"/><rect x="62" y="20" width="16" height="145" rx="6" fill="#5E35B1"/><rect x="160" y="20" width="8" height="145" fill="#F48FB1"/>${[[110,60,'#F8BBD0'],[140,95,'#FFF59D'],[105,120,'#B2EBF2']].map(([x,y,c])=>`${[0,72,144,216,288].map(a=>`<circle cx="${x}" cy="${y-9}" r="7" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="5" fill="#FDD835"/>`).join('')}<text x="122" y="152" font-size="12" text-anchor="middle" fill="#fff" ${F} font-weight="bold">AGENDA</text>`,
+/* 37 Resaltadores pastel */ ()=>`${['#F8BBD0','#FFF59D','#B2EBF2','#C5E1A5','#D1C4E9'].map((c,i)=>`<g transform="rotate(${-20+i*10} 120 170)"><rect x="104" y="40" width="32" height="96" rx="8" fill="${c}"/><rect x="104" y="40" width="32" height="30" rx="8" fill="#fff" opacity=".5"/><path d="M110 40l6-14h8l6 14z" fill="${c}" stroke="#fff"/></g>`).join('')}`,
+/* 38 Washi tape */ ()=>`<circle cx="95" cy="90" r="50" fill="#80DEEA"/><circle cx="95" cy="90" r="24" fill="#fff"/><circle cx="95" cy="90" r="24" fill="none" stroke="#4DD0E1" stroke-width="3"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="95" cy="53" r="4" fill="#fff" transform="rotate(${a} 95 90)"/>`).join('')}<path d="M140 110l70 30-10 20-70-30z" fill="#80DEEA"/>${[150,170,190].map(x=>`<circle cx="${x}" cy="${128+(x-150)*.43}" r="3.5" fill="#fff"/>`).join('')}`,
+/* 39 Paquete de stickers */ ()=>`<rect x="55" y="30" width="130" height="125" rx="10" fill="#fff" opacity=".8" stroke="#B0BEC5" stroke-width="2"/><rect x="55" y="30" width="130" height="16" rx="8" fill="#17B8B0"/>${heart(70,62,1.6,'#F06292')}${star(150,78,18,'#FDD835')}<circle cx="90" cy="125" r="18" fill="#FFCA28"/><circle cx="84" cy="121" r="2.5" fill="#333"/><circle cx="96" cy="121" r="2.5" fill="#333"/><path d="M83 130q7 7 14 0" stroke="#333" stroke-width="2" fill="none"/><path d="M135 140q15-30 30 0" fill="#81C784"/><circle cx="150" cy="118" r="6" fill="#81C784"/>`,
+/* 40 Libreta diseño bonito */ ()=>`<rect x="75" y="28" width="96" height="128" rx="10" fill="#FBEAF6" stroke="#F06292" stroke-width="3"/>${Array.from({length:20},(_,i)=>`<circle cx="${88+(i%5)*18}" cy="${44+Math.floor(i/5)*28}" r="3" fill="${['#F06292','#17B8B0','#7E57C2','#FDD835'][i%4]}"/>`).join('')}<rect x="92" y="78" width="62" height="26" rx="13" fill="#fff" stroke="#F06292" stroke-width="2"/><text x="123" y="96" font-size="12" text-anchor="middle" fill="#F06292" ${F} font-weight="bold">notas</text>`,
+/* 41 Stickers San Valentín */ ()=>`<rect x="45" y="25" width="150" height="130" rx="10" fill="#fff" stroke="#F8BBD0" stroke-width="2"/>${[[60,40,1.6,'#E53935'],[118,45,1.2,'#F06292'],[150,85,1.8,'#E91E63'],[70,95,1.3,'#F48FB1'],[110,110,1,'#E53935']].map(a=>heart(...a)).join('')}<text x="80" y="88" font-size="11" ${F} font-weight="bold" fill="#E91E63">LOVE</text>`,
+/* 42 Banderita dominicana */ ()=>`<rect x="48" y="25" width="6" height="140" rx="3" fill="#8D6E63"/><rect x="54" y="30" width="72" height="44" fill="#002D62"/><rect x="138" y="30" width="72" height="44" fill="#CE1126"/><rect x="54" y="86" width="72" height="44" fill="#CE1126"/><rect x="138" y="86" width="72" height="44" fill="#002D62"/><rect x="126" y="30" width="12" height="100" fill="#fff"/><rect x="54" y="74" width="156" height="12" fill="#fff"/><circle cx="132" cy="80" r="9" fill="#fff" stroke="#2E7D32" stroke-width="2"/><rect x="129" y="77" width="6" height="6" fill="#1565C0"/>`,
+/* 43 Decoraciones de Halloween */ ()=>`<ellipse cx="100" cy="120" rx="50" ry="40" fill="#FB8C00"/><ellipse cx="100" cy="120" rx="22" ry="40" fill="#F57C00"/><rect x="95" y="72" width="10" height="14" rx="3" fill="#558B2F"/><polygon points="80,108 92,108 86,98" fill="#3E2723"/><polygon points="108,108 120,108 114,98" fill="#3E2723"/><path d="M78 128q22 18 44 0l-6 4-5-5-5 6-6-6-5 6-6-5z" fill="#3E2723"/><path d="M150 50q10-12 20 0q5-8 10 0q10-12 20 0q-15 4-20 14q-5-6-10 0q-5-10-20-14z" fill="#4A148C"/>${star(185,105,8,'#FDD835')}`,
+/* 44 Papel navideño */ ()=>`<rect x="40" y="35" width="150" height="110" rx="6" fill="#C62828"/>${[[70,70],[120,60],[165,75],[90,115],[145,120]].map(([x,y])=>`<polygon points="${x},${y-16} ${x-12},${y+8} ${x+12},${y+8}" fill="#2E7D32"/><rect x="${x-2}" y="${y+8}" width="4" height="6" fill="#6D4C41"/>`).join('')}${[[55,50],[100,90],[180,105],[60,135],[130,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}<ellipse cx="195" cy="90" rx="12" ry="55" fill="#B71C1C"/><ellipse cx="195" cy="90" rx="6" ry="48" fill="#8E1414"/>`,
+/* 45 Tarjeta de graduación */ ()=>`<rect x="45" y="30" width="150" height="120" rx="8" fill="#fff" stroke="#7E57C2" stroke-width="3"/><polygon points="120,55 170,72 120,89 70,72" fill="#212121"/><path d="M92 80v16q28 14 56 0V80l-28 9z" fill="#424242"/><path d="M170 72v24" stroke="#FDD835" stroke-width="3"/><circle cx="170" cy="98" r="4" fill="#FDD835"/><text x="120" y="128" font-size="14" text-anchor="middle" fill="#7E57C2" ${F} font-weight="bold">¡Felicidades!</text>${star(62,48,7,'#FDD835')}${star(180,138,7,'#17B8B0')}`,
+/* 46 Bola de poliestireno */ ()=>`<circle cx="120" cy="90" r="52" fill="#fff"/><circle cx="104" cy="74" r="14" fill="#fff" opacity=".9"/><circle cx="120" cy="90" r="52" fill="none" stroke="#CFD8DC" stroke-width="2"/>${Array.from({length:14},(_,i)=>`<circle cx="${90+(i*37)%60}" cy="${60+(i*23)%60}" r="1.6" fill="#CFD8DC"/>`).join('')}<ellipse cx="120" cy="92" rx="85" ry="16" fill="none" stroke="#7E57C2" stroke-width="5" transform="rotate(-15 120 92)"/>`,
+/* 47 Tubos de cartón */ ()=>`${[[60,40],[100,30],[140,45],[180,35]].map(([x,y])=>`<rect x="${x-16}" y="${y}" width="32" height="${130-y+20}" fill="#C8A27A"/><ellipse cx="${x}" cy="${y}" rx="16" ry="6" fill="#8D6E63"/><ellipse cx="${x}" cy="${y}" rx="11" ry="3.5" fill="#5D4037"/><ellipse cx="${x}" cy="150" rx="16" ry="6" fill="#B08968"/>`).join('')}`,
+/* 48 Lámina de acetato */ ()=>`<rect x="50" y="35" width="130" height="110" rx="4" fill="#B3E5FC" opacity=".5" stroke="#4FC3F7" stroke-width="2" transform="rotate(-6 115 90)"/><rect x="70" y="45" width="130" height="110" rx="4" fill="#E1F5FE" opacity=".6" stroke="#29B6F6" stroke-width="2"/><circle cx="110" cy="95" r="22" fill="none" stroke="#1E88E5" stroke-width="3"/><path d="M110 95l35-25M110 95h50M90 135h80" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/><path d="M180 52l14 14" stroke="#fff" stroke-width="5" opacity=".8"/>`,
+/* 49 Letras adhesivas */ ()=>`<rect x="40" y="30" width="160" height="120" rx="8" fill="#fff" stroke="#E0E0E0" stroke-width="2"/>${['A','B','C','D','E','F','G','H'].map((l,i)=>`<text x="${65+(i%4)*37}" y="${78+Math.floor(i/4)*50}" font-size="34" text-anchor="middle" ${F} font-weight="900" fill="${['#2D6CDF','#7E57C2','#2EAD6B','#17B8B0'][i%4]}">${l}</text>`).join('')}`,
+/* 50 Kit proyecto científico */ ()=>`<rect x="30" y="100" width="180" height="60" rx="8" fill="#1E88E5"/><text x="120" y="137" font-size="14" text-anchor="middle" fill="#fff" ${F} font-weight="bold">KIT CIENTÍFICO</text><path d="M80 35h24v25l22 36H58l22-36z" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/><path d="M66 82h52l8 14H58z" fill="#66BB6A"/><circle cx="85" cy="76" r="3" fill="#fff"/><rect x="150" y="40" width="16" height="56" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/><rect x="152" y="70" width="12" height="24" rx="6" fill="#E53935"/>`,
+/* 51 Libro para colorear */ ()=>`<rect x="50" y="25" width="140" height="135" rx="8" fill="#FFEB3B"/><rect x="62" y="38" width="116" height="110" rx="6" fill="#fff"/><circle cx="120" cy="80" r="24" fill="none" stroke="#333" stroke-width="2.5"/><path d="M120 80m-24 0a24 24 0 0 1 24-24v24z" fill="#F06292"/><path d="M85 135q35-35 70 0" fill="none" stroke="#333" stroke-width="2.5"/><path d="M85 135q17-17 35-17v17z" fill="#81C784"/>${star(155,55,8,'#29B6F6')}<g transform="rotate(30 190 130)"><rect x="170" y="125" width="50" height="9" fill="#E53935"/><polygon points="220,125 230,129.5 220,134" fill="#F3D7A8"/></g>`,
+/* 52 Rompecabezas infantil */ ()=>`${[['#E53935',70,55],['#1E88E5',120,55],['#FDD835',70,105],['#43A047',125,110]].map(([c,x,y],i)=>`<g transform="rotate(${[-6,4,3,-8][i]} ${x} ${y})"><rect x="${x-24}" y="${y-24}" width="48" height="48" rx="5" fill="${c}"/><circle cx="${x+24}" cy="${y}" r="9" fill="${c}"/><circle cx="${x}" cy="${y+24}" r="9" fill="${c}"/></g>`).join('')}${star(185,60,12,'#7E57C2')}`,
+/* 53 Pintura lavable infantil */ ()=>`${[['#E53935',55],['#FDD835',95],['#1E88E5',135]].map(([c,x])=>`<rect x="${x}" y="60" width="32" height="70" rx="8" fill="${c}"/><rect x="${x+8}" y="44" width="16" height="18" rx="3" fill="#ECEFF1"/><rect x="${x+4}" y="85" width="24" height="22" rx="4" fill="#fff"/>`).join('')}<g fill="#43A047" opacity=".9"><ellipse cx="192" cy="120" rx="14" ry="17"/><ellipse cx="178" cy="96" rx="4" ry="9"/><ellipse cx="188" cy="91" rx="4" ry="10"/><ellipse cx="198" cy="92" rx="4" ry="10"/><ellipse cx="207" cy="98" rx="4" ry="8"/><ellipse cx="174" cy="116" rx="4" ry="8" transform="rotate(-40 174 116)"/></g>`,
+/* 54 Set de sellos infantiles */ ()=>`${[[70,'#FFB74D'],[120,'#81C784'],[170,'#64B5F6']].map(([x,c])=>`<rect x="${x-20}" y="40" width="40" height="40" rx="10" fill="${c}"/><rect x="${x-24}" y="80" width="48" height="10" rx="3" fill="#455A64"/>`).join('')}<g><circle cx="70" cy="130" r="20" fill="#FFB74D"/><polygon points="54,118 58,102 66,113" fill="#FFB74D"/><polygon points="86,118 82,102 74,113" fill="#FFB74D"/><circle cx="63" cy="128" r="2.5" fill="#333"/><circle cx="77" cy="128" r="2.5" fill="#333"/><path d="M66 136q4 3 8 0" stroke="#333" stroke-width="2" fill="none"/></g><g><circle cx="120" cy="130" r="20" fill="#81C784"/><circle cx="106" cy="113" r="7" fill="#81C784"/><circle cx="134" cy="113" r="7" fill="#81C784"/><circle cx="113" cy="128" r="2.5" fill="#333"/><circle cx="127" cy="128" r="2.5" fill="#333"/><ellipse cx="120" cy="137" rx="5" ry="3" fill="#33691E"/></g>${star(170,130,20,'#64B5F6')}`,
+/* 55 Tarjetas educativas */ ()=>`${[['A','#E53935',-12,70],['1','#1E88E5',0,120],['●','#43A047',12,170]].map(([t,c,r,x])=>`<g transform="rotate(${r} ${x} 95)"><rect x="${x-32}" y="50" width="64" height="90" rx="8" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x}" y="112" font-size="44" text-anchor="middle" ${F} font-weight="900" fill="${c}">${t}</text></g>`).join('')}`,
+/* 56 Kit decorar cuadernos */ ()=>`<rect x="30" y="70" width="180" height="90" rx="10" fill="#17B8B0"/><rect x="30" y="70" width="180" height="20" rx="10" fill="#0E8F89"/><rect x="50" y="35" width="60" height="80" rx="6" fill="#9575CD"/>${star(80,70,12,'#FDD835')}<circle cx="140" cy="60" r="18" fill="#F8BBD0"/><circle cx="140" cy="60" r="8" fill="#17B8B0"/><rect x="168" y="30" width="12" height="60" rx="4" fill="#E53935" transform="rotate(15 174 60)"/><text x="120" y="135" font-size="14" text-anchor="middle" fill="#fff" ${F} font-weight="bold">DECORA TU CUADERNO</text>`,
+/* 57 Kit para pulseras */ ()=>`<ellipse cx="105" cy="92" rx="55" ry="40" fill="none" stroke="#B0BEC5" stroke-width="2"/>${Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${(105+55*Math.cos(a)).toFixed(1)}" cy="${(92+40*Math.sin(a)).toFixed(1)}" r="8" fill="${PAL[i%12]}"/>`}).join('')}${[[180,50,'#F06292'],[195,75,'#29B6F6'],[178,100,'#FDD835'],[200,120,'#7E57C2'],[182,140,'#43A047']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}`,
+/* 58 Kit de lettering */ ()=>`<rect x="35" y="35" width="120" height="115" rx="8" fill="#fff" stroke="#D1C4E9" stroke-width="3"/><text x="95" y="108" font-size="56" text-anchor="middle" font-family="'Brush Script MT','Segoe Script',cursive" font-style="italic" fill="#7E57C2">Aa</text><path d="M55 125q40 12 80 0" stroke="#17B8B0" stroke-width="3" fill="none"/>${[['#212121',170],['#7E57C2',185],['#17B8B0',200]].map(([c,x])=>`<rect x="${x-5}" y="40" width="10" height="100" rx="4" fill="${c}"/><rect x="${x-5}" y="40" width="10" height="20" rx="4" fill="#fff" opacity=".3"/>`).join('')}`,
+/* 59 Kit de journaling */ ()=>`<rect x="35" y="40" width="85" height="110" rx="6" fill="#fff" stroke="#D7CCC8" stroke-width="2"/><rect x="120" y="40" width="85" height="110" rx="6" fill="#fff" stroke="#D7CCC8" stroke-width="2"/><path d="M120 40v110" stroke="#BCAAA4" stroke-width="3"/><rect x="45" y="50" width="45" height="12" fill="#80DEEA" opacity=".8" transform="rotate(-8 67 56)"/><path d="M48 80h60M48 94h52M48 108h58" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/><rect x="135" y="60" width="38" height="38" fill="#FFF176" transform="rotate(6 154 79)"/>${heart(150,110,1.2,'#F06292')}${star(188,60,9,'#7E57C2')}<rect x="160" y="125" width="40" height="10" fill="#C5E1A5" transform="rotate(-10 180 130)"/>`,
+/* 60 Kit manualidades infantiles */ ()=>`<rect x="30" y="95" width="180" height="65" rx="10" fill="#FB8C00"/><text x="120" y="135" font-size="14" text-anchor="middle" fill="#fff" ${F} font-weight="bold">MANUALIDADES</text><g transform="rotate(-20 75 60)"><circle cx="58" cy="85" r="10" fill="none" stroke="#E53935" stroke-width="5"/><circle cx="82" cy="85" r="10" fill="none" stroke="#E53935" stroke-width="5"/><path d="M62 76l20-45M78 76l-12-45" stroke="#90A4AE" stroke-width="5" stroke-linecap="round"/></g><rect x="120" y="40" width="26" height="50" rx="6" fill="#fff" stroke="#BDBDBD" stroke-width="2"/><rect x="126" y="28" width="14" height="14" rx="3" fill="#FB8C00"/><text x="133" y="72" font-size="9" text-anchor="middle" ${F} font-weight="bold" fill="#FB8C00">GOMA</text><rect x="160" y="45" width="40" height="40" fill="#81D4FA" transform="rotate(10 180 65)"/>${star(180,65,11,'#fff')}`
+];
+
+/* Ilustración genérica para productos nuevos sin imagen */
+function genericArt(cat){
+  const i = Math.max(0, CATEGORIES.indexOf(cat));
+  return svgWrap(`<rect x="60" y="45" width="120" height="95" rx="14" fill="#fff" stroke="#CFD8DC" stroke-width="3"/><text x="120" y="105" font-size="42" text-anchor="middle">${CAT_ICON[i]||'🛍️'}</text>`, CAT_BG[i]||'#EEF1F6');
+}
+/* Imagen de respaldo si una imagen falla */
+const FALLBACK_IMG = toDataURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#EEF1F6"/><rect x="80" y="50" width="80" height="60" rx="8" fill="none" stroke="#9AA3BF" stroke-width="4"/><circle cx="100" cy="70" r="7" fill="#9AA3BF"/><path d="M84 106l24-22 16 14 12-10 20 18" stroke="#9AA3BF" stroke-width="4" fill="none"/><text x="120" y="140" font-size="13" text-anchor="middle" ${F} fill="#6B7394">Imagen no disponible</text></svg>`);
+
+function toDataURI(svg){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+const artCache = {};
+function productImage(p){
+  if (p.img) return p.img;
+  if (typeof p.art === 'number' && ART[p.art]){
+    if (!artCache[p.art]){
+      const catIdx = Math.floor(p.art/5);
+      artCache[p.art] = toDataURI(svgWrap(ART[p.art](), CAT_BG[catIdx]));
+    }
+    return artCache[p.art];
+  }
+  return toDataURI(genericArt(p.cat));
+}
+
+/* ---------- 4. Estado de la aplicación y almacenamiento ---------- */
+function buildDemoProducts(){
+  const list=[]; let n=0;
+  CATALOG.forEach((items,ci)=>items.forEach(([name,price,stock,desc])=>{
+    list.push({id:'p'+(n+1), name, cat:CATEGORIES[ci], desc, price, stock, art:n, img:null, featured:FEATURED_INDEX.includes(n), soldOut:false});
+    n++;
+  }));
+  return list;
+}
+function demoOrders(products){
+  // Pedidos de EJEMPLO: no descuentan inventario y están marcados como ejemplo.
+  const P = id => products.find(p=>p.id===id);
+  const mk = (num, daysAgo, items, status) => {
+    const its = items.map(([id,q])=>({id, name:P(id).name, price:P(id).price, qty:q}));
+    return {id:'MAV-'+String(num).padStart(4,'0'), date:new Date(Date.now()-daysAgo*864e5).toISOString(), items:its,
+      total:its.reduce((s,i)=>s+i.price*i.qty,0), status, customer:'Cliente de ejemplo', note:'', demo:true};
+  };
+  return [ mk(1,3,[['p4',2],['p6',1],['p1',5]],'Completado'), mk(2,1,[['p59',1],['p38',2]],'En preparación') ];
+}
+function defaultState(password){
+  const products = buildDemoProducts();
+  return { version:1, settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), products, trash:[], cart:[],
+           orders:demoOrders(products), orderSeq:2, password:password||DEFAULT_PASSWORD };
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.products)) return defaultState();
+    // Completar campos que falten (por compatibilidad)
+    s.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), s.settings||{});
+    s.settings.colors = Object.assign({...ORIGINAL_COLORS}, s.settings.colors||{});
+    if (!Array.isArray(s.settings.hours)) s.settings.hours = DEFAULT_SETTINGS.hours.slice();
+    s.trash = Array.isArray(s.trash)?s.trash:[];
+    s.cart = Array.isArray(s.cart)?s.cart:[];
+    s.orders = Array.isArray(s.orders)?s.orders:[];
+    s.orderSeq = s.orderSeq|0;
+    s.password = s.password || DEFAULT_PASSWORD;
+    return s;
+  }catch(e){ console.warn('No se pudieron leer los datos guardados:', e); return defaultState(); }
+}
+let storageOK = true;
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); storageOK = true; return true; }
+  catch(e){
+    storageOK = false;
+    const full = e && (e.name==='QuotaExceededError' || e.code===22 || e.code===1014);
+    toast(full ? 'El almacenamiento del navegador está lleno. Reduce el tamaño de las imágenes o elimina imágenes que no uses.' : 'No se pudieron guardar los cambios en este navegador.', 'err', 6000);
+    return false;
+  }
+}
+/* Aplica un cambio y lo guarda; si no se puede guardar, lo revierte */
+function commit(mutator){
+  const backup = JSON.stringify(state);
+  const result = mutator();
+  if (result === false) return false;
+  if (!save()){ state = JSON.parse(backup); renderAll(); return false; }
+  renderAll();
+  return true;
+}
+let state = load();
+save(); // guarda el estado inicial si es la primera vez
+
+/* Sesión: se guarda en sessionStorage (se borra al cerrar la pestaña) */
+let memRole = null;
+function getRole(){ try{ return sessionStorage.getItem('mav_role'); }catch(e){ return memRole; } }
+function setRole(r){ memRole=r; try{ r ? sessionStorage.setItem('mav_role', r) : sessionStorage.removeItem('mav_role'); }catch(e){} }
+const isAdmin = () => getRole()==='admin';
+
+/* ---------- 5. Utilidades ---------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function money(n){ return 'RD$' + Number(n||0).toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function round2(n){ return Math.round(n*100)/100; }
+function getProduct(id){ return state.products.find(p=>p.id===id); }
+function available(p){ return (!p || p.soldOut) ? 0 : Math.max(0, Math.floor(p.stock||0)); }
+function inCart(id){ const l=state.cart.find(c=>c.id===id); return l?l.qty:0; }
+function stockInfo(p){
+  const a = available(p);
+  if (a===0) return {text:'Agotado', cls:'out'};
+  if (a<=LOW_STOCK) return {text:`Últimas unidades · quedan ${a}`, cls:'low'};
+  return {text:`Disponible: ${a} unidades`, cls:'ok'};
+}
+function waNumber(){ return (state.settings.phone||'').replace(/\D/g,'') || '18095631663'; }
+function waLink(text){ return 'https://wa.me/'+waNumber()+(text?'?text='+encodeURIComponent(text):''); }
+function toast(msg,type='',ms=3000){
+  const t=document.createElement('div'); t.className='toast '+type; t.textContent=msg;
+  $('#toasts').appendChild(t); setTimeout(()=>t.remove(), ms);
+}
+function fmtDate(iso){ try{ return new Date(iso).toLocaleString('es-DO',{dateStyle:'short',timeStyle:'short'}); }catch(e){ return iso; } }
+
+/* Imagen de respaldo cuando una imagen no carga */
+document.addEventListener('error', e=>{
+  const t=e.target;
+  if (t && t.tagName==='IMG' && !t.dataset.fb){ t.dataset.fb='1'; t.src=FALLBACK_IMG; }
+}, true);
+
+/* ---------- 6. Información del negocio y colores ---------- */
+function applySettings(){
+  const s = state.settings, root = document.documentElement.style;
+  root.setProperty('--blue', s.colors.blue); root.setProperty('--purple', s.colors.purple);
+  root.setProperty('--green', s.colors.green); root.setProperty('--teal', s.colors.teal);
+  $$('[data-bind]').forEach(el=>{ const k=el.dataset.bind; if (k in s) el.textContent = s[k]; });
+  $$('[data-bind-list="hours"]').forEach(ul=>{ ul.innerHTML = s.hours.map(h=>`<li>${esc(h)}</li>`).join(''); });
+  $$('[data-href="mailto"]').forEach(a=>a.href='mailto:'+s.email);
+  $$('[data-href="wa"]').forEach(a=>a.href=waLink('Hola '+s.name+', quisiera hacer una consulta.'));
+  document.title = s.name + ' — Papelería y Creaciones Personalizadas';
+}
+
+/* ---------- 7. Tarjetas de producto y catálogo ---------- */
+function productCard(p){
+  const a = available(p), st = stockInfo(p), left = a - inCart(p.id);
+  const canAdd = left > 0;
+  return `<article class="card product" data-id="${p.id}">
+    ${p.featured?'<span class="featured-badge">★ Destacado</span>':''}
+    ${a===0?'<span class="soldout-ribbon">Agotado</span>':''}
+    <div class="pimg"><img src="${productImage(p)}" alt="Imagen ilustrativa de ${esc(p.name)}" loading="lazy"></div>
+    <div class="pbody">
+      <span class="tag">${CAT_ICON[CATEGORIES.indexOf(p.cat)]||'🛍️'} ${esc(p.cat)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="price">${money(p.price)}</div>
+      <div class="stock ${st.cls}">${st.text}</div>
+      <div class="demo-tag">Inventario de ejemplo${inCart(p.id)?` · En tu carrito: ${inCart(p.id)}`:''}</div>
+      <div class="buy">
+        <div class="qty" aria-label="Cantidad">
+          <button type="button" data-act="dec" aria-label="Disminuir cantidad" ${canAdd?'':'disabled'}>−</button>
+          <input type="number" min="1" max="${Math.max(1,left)}" value="1" aria-label="Cantidad de ${esc(p.name)}" ${canAdd?'':'disabled'}>
+          <button type="button" data-act="inc" aria-label="Aumentar cantidad" ${canAdd?'':'disabled'}>+</button>
+        </div>
+        <button class="btn btn-primary" type="button" data-act="add" ${canAdd?'':'disabled'}>${a===0?'Agotado':(canAdd?'Agregar al carrito':'Máximo en carrito')}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderFeatured(){
+  const list = state.products.filter(p=>p.featured).slice(0,8);
+  $('#featuredGrid').innerHTML = list.length ? list.map(productCard).join('') : '<p class="empty">Aún no hay productos destacados.</p>';
+}
+function renderCategoryChips(){
+  $('#categoryChips').innerHTML = CATEGORIES.map((c,i)=>{
+    const n = state.products.filter(p=>p.cat===c).length;
+    return `<button class="chip" type="button" data-cat="${esc(c)}">${CAT_ICON[i]} ${esc(c)} <small>(${n})</small></button>`;
+  }).join('');
+}
+function fillCategorySelects(){
+  const opts = CATEGORIES.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const keep = (sel, all) => { const v=sel.value; sel.innerHTML=(all?'<option value="">Todas las categorías</option>':'')+opts; sel.value=v; if(sel.selectedIndex<0) sel.selectedIndex=0; };
+  keep($('#fCat'),true); keep($('#aCat'),true); keep($('#pCat'),false);
+}
+function renderCatalog(){
+  const q = $('#fSearch').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const cat = $('#fCat').value, min = parseFloat($('#fMin').value), max = parseFloat($('#fMax').value), sort=$('#fSort').value;
+  const norm = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let list = state.products.filter(p=>
+    (!q || norm(p.name).includes(q) || norm(p.desc).includes(q)) &&
+    (!cat || p.cat===cat) && (isNaN(min) || p.price>=min) && (isNaN(max) || p.price<=max));
+  if (sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name,'es'));
+  if (sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if (sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  $('#resultsInfo').textContent = `Mostrando ${list.length} de ${state.products.length} productos`;
+  $('#catalogGrid').innerHTML = list.length ? list.map(productCard).join('') : '<div class="empty card" style="grid-column:1/-1">😕 No encontramos productos con esos filtros. Prueba con otra búsqueda.</div>';
+}
+
+/* Eventos de las tarjetas (destacados y catálogo) */
+function onProductGridClick(e){
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const card = btn.closest('.product'), id = card.dataset.id, input = $('input',card);
+  const p = getProduct(id); if (!p) return;
+  const left = available(p) - inCart(id);
+  let v = parseInt(input.value,10) || 1;
+  if (btn.dataset.act==='inc') input.value = Math.min(left, v+1);
+  if (btn.dataset.act==='dec') input.value = Math.max(1, v-1);
+  if (btn.dataset.act==='add') addToCart(id, v);
+}
+function onQtyInput(e){
+  if (!e.target.matches('.product .qty input')) return;
+  const p = getProduct(e.target.closest('.product').dataset.id); if (!p) return;
+  const left = available(p) - inCart(p.id);
+  let v = parseInt(e.target.value,10);
+  if (isNaN(v) || v<1) v=1; if (v>left) { v=Math.max(1,left); toast(`Solo hay ${left} unidad(es) disponibles para agregar.`,'err'); }
+  e.target.value = v;
+}
+
+/* ---------- 8. Carrito ---------- */
+function addToCart(id, qty){
+  const p = getProduct(id); if (!p) return;
+  const a = available(p), cur = inCart(id);
+  qty = Math.floor(qty);
+  if (a===0){ toast('Este producto está agotado.','err'); return; }
+  if (qty<1) return;
+  if (cur+qty > a){ toast(`No hay suficientes unidades. Disponibles: ${a}, en tu carrito: ${cur}.`,'err'); return; }
+  commit(()=>{ const l=state.cart.find(c=>c.id===id); l ? l.qty+=qty : state.cart.push({id,qty}); });
+  toast(`Agregado: ${qty} × ${p.name}`,'ok');
+  const b=$('#cartCount'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+}
+/* Revisa el carrito contra el inventario y precios actuales. Devuelve avisos. */
+function validateCart(){
+  const msgs=[]; let changed=false;
+  state.cart = state.cart.filter(l=>{
+    const p=getProduct(l.id);
+    if (!p){ msgs.push('Un producto de tu carrito ya no está disponible y se quitó.'); changed=true; return false; }
+    const a=available(p);
+    if (a===0){ msgs.push(`“${p.name}” se agotó y se quitó del carrito.`); changed=true; return false; }
+    if (l.qty>a){ msgs.push(`Ajustamos “${p.name}” a ${a} unidad(es), que es lo disponible.`); l.qty=a; changed=true; }
+    if (l.qty<1){ changed=true; return false; }
+    return true;
+  });
+  if (changed) save();
+  return msgs;
+}
+function cartTotals(){
+  let items=0,total=0;
+  state.cart.forEach(l=>{ const p=getProduct(l.id); if(p){ items+=l.qty; total+=p.price*l.qty; } });
+  return {items, total:round2(total), lines:state.cart.length};
+}
+let pendingCartNotices = [];
+function renderCart(){
+  const msgs = validateCart().concat(pendingCartNotices); pendingCartNotices=[];
+  $('#cartNotices').innerHTML = msgs.map(m=>`<div class="notice warn">⚠️ ${esc(m)}</div>`).join('');
+  const t = cartTotals();
+  $('#cartCount').textContent = t.items;
+  $('#sumItems').textContent = t.items; $('#sumLines').textContent = t.lines; $('#sumTotal').textContent = money(t.total);
+  $('#checkoutBtn').disabled = t.items===0; $('#clearCartBtn').disabled = t.items===0;
+  if (!state.cart.length){
+    $('#cartList').innerHTML = `<div class="empty card">🛒 Tu carrito está vacío.<br><br><a class="btn btn-primary" href="#productos">Ver productos</a></div>`;
+    return;
+  }
+  $('#cartList').innerHTML = state.cart.map(l=>{
+    const p=getProduct(l.id), a=available(p);
+    return `<div class="cart-item" data-id="${p.id}">
+      <img src="${productImage(p)}" alt="${esc(p.name)}">
+      <div>
+        <h4>${esc(p.name)}</h4>
+        <div class="meta">Precio unitario: ${money(p.price)} · Disponibles: ${a}</div>
+        <div class="controls">
+          <div class="qty">
+            <button type="button" data-cart="dec" aria-label="Disminuir" ${l.qty<=1?'disabled':''}>−</button>
+            <input type="number" min="1" max="${a}" value="${l.qty}" aria-label="Cantidad de ${esc(p.name)}" data-cart="set">
+            <button type="button" data-cart="inc" aria-label="Aumentar" ${l.qty>=a?'disabled':''}>+</button>
+          </div>
+          <button class="link-danger" type="button" data-cart="remove">🗑 Eliminar</button>
+        </div>
+      </div>
+      <div class="sub">${money(p.price*l.qty)}</div>
+    </div>`;
+  }).join('');
+}
+function setCartQty(id, q){
+  const p=getProduct(id), a=available(p);
+  q=Math.floor(q);
+  if (isNaN(q)||q<1) q=1;
+  if (q>a){ q=a; toast(`Solo hay ${a} unidad(es) disponibles.`,'err'); }
+  commit(()=>{ const l=state.cart.find(c=>c.id===id); if(l) l.qty=q; });
+}
+
+/* ---------- 9. Finalizar pedido (solicitud por WhatsApp) ---------- */
+function openCheckout(){
+  const msgs = validateCart();
+  renderAll();
+  if (!state.cart.length){ toast('Tu carrito está vacío.','err'); return; }
+  const t = cartTotals();
+  $('#coContent').innerHTML = `
+    <h2 id="coTitle" style="color:var(--purple)">Resumen del pedido</h2>
+    ${msgs.map(m=>`<div class="notice warn">⚠️ ${esc(m)}</div>`).join('')}
+    <div class="table-scroll"><table class="tbl">
+      <thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">Precio</th><th class="num">Subtotal</th></tr></thead>
+      <tbody>${state.cart.map(l=>{const p=getProduct(l.id);return `<tr><td>${esc(p.name)}</td><td class="num">${l.qty}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.price*l.qty)}</td></tr>`}).join('')}</tbody>
+      <tfoot><tr><th colspan="3" class="num">Total</th><th class="num" style="font-size:1.05rem;color:var(--ink)">${money(t.total)}</th></tr></tfoot>
+    </table></div>
+    <div class="form-grid" style="margin-top:14px">
+      <div class="field"><label for="coName">Tu nombre (opcional)</label><input class="input" id="coName" maxlength="80"></div>
+      <div class="field"><label for="coNote">Nota para el pedido (opcional)</label><input class="input" id="coNote" maxlength="200" placeholder="Ej.: retiro el sábado"></div>
+    </div>
+    <div class="notice info" style="margin-top:14px">💬 El pedido se realiza mediante <strong>solicitud por WhatsApp</strong>. No hay pasarela de pago: tu pedido <strong>no está pagado ni confirmado</strong> hasta que ${esc(state.settings.name)} te responda.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-success" type="button" id="coSend">💬 Enviar solicitud por WhatsApp</button>
+      <button class="btn btn-ghost" type="button" data-close>Seguir revisando</button>
+    </div>`;
+  openModal('#checkoutModal');
+  $('#coSend').addEventListener('click', submitOrder);
+}
+function submitOrder(){
+  // Revalida justo antes de registrar
+  const before = JSON.stringify(state.cart);
+  const msgs = validateCart();
+  if (JSON.stringify(state.cart)!==before || msgs.length){ toast('El inventario o los precios cambiaron. Revisa el resumen actualizado.','err',5000); openCheckout(); return; }
+  if (!state.cart.length) return;
+  const name = ($('#coName').value||'').trim(), note = ($('#coNote').value||'').trim();
+  let order;
+  const ok = commit(()=>{
+    const items = state.cart.map(l=>{const p=getProduct(l.id); return {id:p.id,name:p.name,price:p.price,qty:l.qty};});
+    state.orderSeq += 1;
+    order = {id:'MAV-'+String(state.orderSeq).padStart(4,'0'), date:new Date().toISOString(), items,
+             total:round2(items.reduce((s,i)=>s+i.price*i.qty,0)), status:'Pendiente', customer:name, note, demo:false, stockReturned:false};
+    items.forEach(i=>{ const p=getProduct(i.id); p.stock=Math.max(0,(p.stock|0)-i.qty); }); // descuenta inventario
+    state.orders.unshift(order);
+    state.cart = [];
+  });
+  if (!ok) return;
+  const lines = order.items.map(i=>`• ${i.qty} × ${i.name} — ${money(i.price)} c/u = ${money(i.price*i.qty)}`).join('\n');
+  const text = `Hola ${state.settings.name}, quiero solicitar este pedido:\n\nPedido: ${order.id}\n${lines}\n\nTotal: ${money(order.total)}`+
+               (name?`\nNombre: ${name}`:'')+(note?`\nNota: ${note}`:'')+`\n\nQuedo atento/a a la confirmación y disponibilidad. ¡Gracias!`;
+  window.open(waLink(text), '_blank', 'noopener');
+  $('#coContent').innerHTML = `
+    <h2 style="color:var(--green)">✅ Solicitud registrada: ${order.id}</h2>
+    <p>Se abrió WhatsApp con el detalle de tu pedido. <strong>Envía el mensaje</strong> para que ${esc(state.settings.name)} lo reciba.</p>
+    <div class="notice warn">Tu pedido queda <strong>pendiente de confirmación</strong>. No está pagado ni confirmado hasta recibir respuesta del negocio.</div>
+    <p style="font-size:.9rem;color:var(--muted)">¿No se abrió WhatsApp? <a href="${waLink(text)}" target="_blank" rel="noopener">Toca aquí para abrirlo</a>.</p>
+    <button class="btn btn-primary" type="button" data-close>Listo</button>`;
+}
+
+/* ---------- 10. Servicios personalizados ---------- */
+const SERVICES = [
+  ['Cartulinas decoradas','Carteles y cartulinas con letras, dibujos y decoraciones para exposiciones o tareas.',`<rect width="320" height="200" fill="#F1E8FF"/><rect x="70" y="30" width="180" height="140" rx="6" fill="#fff" stroke="#7E57C2" stroke-width="4"/><rect x="95" y="50" width="130" height="22" rx="11" fill="#7E57C2"/><text x="160" y="66" font-size="13" text-anchor="middle" fill="#fff" ${F} font-weight="bold">MI PROYECTO</text><circle cx="120" cy="115" r="22" fill="#FDD835"/><path d="M160 140l20-35 20 35z" fill="#2EAD6B"/><polygon points="${starPts(220,110,14)}" fill="#17B8B0"/>`],
+  ['Cartas creativas','Cartas y tarjetas hechas a mano para cumpleaños, aniversarios y fechas especiales.',`<rect width="320" height="200" fill="#FDE8F1"/><rect x="80" y="55" width="160" height="105" rx="8" fill="#fff" stroke="#F06292" stroke-width="4"/><path d="M80 63l80 55 80-55" fill="none" stroke="#F06292" stroke-width="4"/>${heart(145,95,1.5,'#E91E63')}<polygon points="${starPts(255,50,12)}" fill="#FDD835"/>`],
+  ['Maquetas escolares','Maquetas a escala para ciencias, sociales y otras materias, según tus indicaciones.',`<rect width="320" height="200" fill="#FFF1E0"/><rect x="50" y="150" width="220" height="16" rx="4" fill="#8BC34A"/><rect x="100" y="95" width="80" height="55" fill="#BCAAA4"/><polygon points="92,98 140,62 188,98" fill="#8D6E63"/><rect x="132" y="120" width="16" height="30" fill="#6D4C41"/><rect x="110" y="105" width="14" height="12" fill="#81D4FA"/><rect x="215" y="120" width="6" height="30" fill="#795548"/><circle cx="218" cy="110" r="20" fill="#43A047"/>`],
+  ['Proyectos escolares personalizados','Volcanes, sistemas solares, exposiciones y otros proyectos preparados a tu medida.',`<rect width="320" height="200" fill="#E5F3FF"/><circle cx="160" cy="100" r="26" fill="#FDD835"/><ellipse cx="160" cy="100" rx="110" ry="40" fill="none" stroke="#2D6CDF" stroke-width="2" stroke-dasharray="5 5"/><circle cx="60" cy="110" r="12" fill="#1E88E5"/><circle cx="250" cy="85" r="16" fill="#E53935"/><circle cx="200" cy="138" r="9" fill="#7E57C2"/>`],
+  ['Decoraciones y manualidades','Guirnaldas, centros de mesa, flores de papel y adornos para eventos y salones.',`<rect width="320" height="200" fill="#E2F7F5"/><path d="M30 40q130 70 260 0" fill="none" stroke="#7E57C2" stroke-width="3"/>${[60,100,140,180,220,260].map((x,i)=>`<polygon points="${x-14},${55+Math.sin(i)*6} ${x+14},${55+Math.sin(i)*6} ${x},${85+Math.sin(i)*6}" fill="${['#2D6CDF','#7E57C2','#2EAD6B','#17B8B0','#F06292','#FDD835'][i]}"/>`).join('')}${[0,72,144,216,288].map(a=>`<ellipse cx="160" cy="122" rx="12" ry="20" fill="#F48FB1" transform="rotate(${a} 160 140)"/>`).join('')}<circle cx="160" cy="140" r="10" fill="#FDD835"/>`],
+  ['Otros diseños por encargo','¿Tienes otra idea? Cuéntanos y la hacemos realidad con creatividad y cuidado.',`<rect width="320" height="200" fill="#EDE7FF"/><g transform="rotate(-35 160 100)"><rect x="80" y="88" width="150" height="24" fill="#FFD45C"/><rect x="66" y="88" width="16" height="24" rx="5" fill="#F48FB1"/><polygon points="230,88 258,100 230,112" fill="#FCE7C8"/></g><polygon points="${starPts(90,60,20)}" fill="#17B8B0"/><polygon points="${starPts(240,150,16)}" fill="#7E57C2"/><circle cx="250" cy="55" r="8" fill="#2EAD6B"/>`]
+];
+function renderServices(){
+  $('#servicesGrid').innerHTML = SERVICES.map(([t,d,art])=>`
+    <article class="card service">
+      <div class="simg" role="img" aria-label="Ilustración de ${esc(t)}"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${art}</svg></div>
+      <div class="sbody">
+        <h3>${esc(t)}</h3><p>${esc(d)}</p>
+        <span class="price-note">💡 Precio según diseño, materiales y complejidad</span>
+        <a class="btn btn-secondary" target="_blank" rel="noopener" href="${waLink(`Hola ${state.settings.name}, quisiera información sobre el servicio: ${t}.`)}">Solicitar información</a>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- 11. Inicio de sesión ---------- */
+function openModal(sel){ $(sel).classList.remove('hidden'); document.body.style.overflow='hidden'; }
+function closeModal(el){ el.classList.add('hidden'); if (!$$('.modal').some(m=>!m.classList.contains('hidden'))) document.body.style.overflow=''; }
+function showLogin(){
+  $('#loginChoose').classList.remove('hidden'); $('#loginAdmin').classList.add('hidden');
+  const r=getRole();
+  $('#loginState').textContent = r==='admin' ? 'Sesión actual: administrador.' : r==='client' ? 'Sesión actual: cliente. Puedes seguir comprando o entrar como administrador.' : 'Elige cómo deseas entrar.';
+  $('#logoutFromModal').classList.toggle('hidden', r!=='admin');
+  openModal('#loginModal');
+}
+function renderAuthUI(){
+  const admin=isAdmin(), r=getRole();
+  $$('.admin-only').forEach(el=>el.classList.toggle('hidden', !admin));
+  $('#admin').classList.toggle('hidden', !admin);
+  const pill=$('#rolePill');
+  pill.classList.toggle('hidden', !r); pill.classList.toggle('admin', admin);
+  pill.textContent = admin ? 'Administrador' : 'Cliente';
+  $('#navLoginBtn').textContent = r ? (admin?'Mi sesión (admin)':'Mi sesión') : 'Iniciar sesión';
+}
+function logoutAdmin(){ setRole('client'); renderAll(); toast('Sesión administrativa cerrada.','ok'); location.hash='#inicio'; }
+
+/* ---------- 12. Panel de administración ---------- */
+let adminTab='resumen';
+function renderAdmin(){
+  if (!isAdmin()) return;
+  $$('#adminTabs .tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===adminTab));
+  $$('.tab-panel').forEach(p=>p.classList.toggle('hidden', p.dataset.panel!==adminTab));
+  renderStats(); renderAdminTable(); renderOrders(); renderTrash(); renderStorage();
+}
+function renderStats(){
+  const P=state.products;
+  const units=P.reduce((s,p)=>s+available(p),0), out=P.filter(p=>available(p)===0).length, low=P.filter(p=>{const a=available(p);return a>0&&a<=LOW_STOCK;}).length;
+  const pending=state.orders.filter(o=>o.status==='Pendiente').length;
+  $('#adminStats').innerHTML = [
+    ['Productos registrados',P.length,'var(--blue)'],['Unidades disponibles',units,'var(--green)'],
+    ['Productos agotados',out,'var(--red)'],['Pocas existencias (≤'+LOW_STOCK+')',low,'var(--amber)'],['Pedidos pendientes',pending,'var(--purple)']
+  ].map(([l,n,c])=>`<div class="card stat" style="--c:${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  const counts=CATEGORIES.map(c=>({c, n:P.filter(p=>p.cat===c).length, u:P.filter(p=>p.cat===c).reduce((s,p)=>s+available(p),0)}));
+  const maxU=Math.max(1,...counts.map(x=>x.u));
+  $('#adminBars').innerHTML = counts.map(x=>`<div class="bar-row"><span>${CAT_ICON[CATEGORIES.indexOf(x.c)]} ${esc(x.c)} (${x.n})</span><div class="bar"><span style="width:${(x.u/maxU*100).toFixed(1)}%"></span></div><span style="text-align:right">${x.u} u.</span></div>`).join('');
+  const lowList=P.filter(p=>available(p)<=LOW_STOCK).sort((a,b)=>available(a)-available(b));
+  $('#lowStockTable').innerHTML = lowList.length ? `<table class="tbl"><thead><tr><th>Producto</th><th>Categoría</th><th class="num">Disponibles</th><th>Estado</th></tr></thead><tbody>${lowList.map(p=>{const s=stockInfo(p);return `<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td class="num">${available(p)}</td><td><span class="stock ${s.cls}">${available(p)===0?'Agotado':'Pocas existencias'}</span></td></tr>`}).join('')}</tbody></table>` : '<p class="empty">Todo el inventario tiene buenas existencias. 🎉</p>';
+}
+function renderAdminTable(){
+  const q=$('#aSearch').value.trim().toLowerCase(), cat=$('#aCat').value;
+  const list=state.products.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  $('#aTable').innerHTML = `<thead><tr><th>Imagen</th><th>Producto</th><th>Categoría</th><th>Precio (RD$)</th><th>Existencias</th><th>Destacado</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${
+    list.map(p=>{const s=stockInfo(p);return `<tr data-id="${p.id}">
+      <td><img class="thumb" src="${productImage(p)}" alt="${esc(p.name)}"></td>
+      <td><strong>${esc(p.name)}</strong></td><td style="font-size:.82rem">${esc(p.cat)}</td>
+      <td><input class="mini-input" type="number" min="0" step="0.01" value="${p.price}" data-inline="price" aria-label="Precio de ${esc(p.name)}"></td>
+      <td><input class="mini-input" type="number" min="0" step="1" value="${p.stock}" data-inline="stock" aria-label="Existencias de ${esc(p.name)}"></td>
+      <td><input type="checkbox" data-inline="featured" ${p.featured?'checked':''} aria-label="Destacado"></td>
+      <td><label class="check" style="font-size:.8rem"><input type="checkbox" data-inline="soldOut" ${p.soldOut?'checked':''}> Agotado</label><span class="stock ${s.cls}" style="font-size:.75rem">${s.cls==='out'?'Sin stock':s.cls==='low'?'Pocas':'OK'}</span></td>
+      <td style="white-space:nowrap"><button class="btn btn-outline btn-sm" type="button" data-row="edit">Editar</button> <button class="btn btn-danger btn-sm" type="button" data-row="delete">Eliminar</button></td>
+    </tr>`}).join('') || '<tr><td colspan="8" class="empty">No hay productos que coincidan.</td></tr>'}</tbody>`;
+}
+function renderOrders(){
+  const O=state.orders;
+  $('#ordersTable').innerHTML = O.length ? `<thead><tr><th>N.º</th><th>Fecha</th><th>Productos</th><th class="num">Total</th><th>Estado</th></tr></thead><tbody>${
+    O.map(o=>`<tr data-oid="${o.id}">
+      <td><strong>${o.id}</strong>${o.demo?'<br><span class="demo-tag">Pedido de ejemplo</span>':''}${o.customer?`<br><span style="font-size:.8rem">${esc(o.customer)}</span>`:''}</td>
+      <td style="white-space:nowrap">${fmtDate(o.date)}</td>
+      <td><ul class="order-items">${o.items.map(i=>`<li>${i.qty} × ${esc(i.name)} (${money(i.price)})</li>`).join('')}</ul>${o.note?`<div style="font-size:.8rem">📝 ${esc(o.note)}</div>`:''}</td>
+      <td class="num"><strong>${money(o.total)}</strong></td>
+      <td><select class="input" style="padding:6px 8px;min-width:140px" data-order-status>${ORDER_STATES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>
+          <span class="status st-${o.status.split(' ')[0]}" style="display:inline-block;margin-top:4px">${o.status}</span></td>
+    </tr>`).join('')}</tbody>` : '<tr><td class="empty">Aún no hay pedidos.</td></tr>';
+}
+function renderTrash(){
+  const T=state.trash;
+  $('#trashTable').innerHTML = T.length ? `<thead><tr><th>Imagen</th><th>Producto</th><th>Categoría</th><th>Eliminado</th><th>Acciones</th></tr></thead><tbody>${
+    T.map((p,i)=>`<tr data-ti="${i}"><td><img class="thumb" src="${productImage(p)}" alt="${esc(p.name)}"></td><td>${esc(p.name)}</td><td style="font-size:.82rem">${esc(p.cat)}</td><td style="font-size:.82rem">${fmtDate(p.deletedAt)}</td>
+      <td style="white-space:nowrap"><button class="btn btn-success btn-sm" type="button" data-trash="restore">Restaurar</button> <button class="btn btn-ghost btn-sm" type="button" data-trash="purge">Eliminar definitivamente</button></td></tr>`).join('')}</tbody>`
+    : '<tr><td class="empty">La papelera está vacía.</td></tr>';
+}
+function renderStorage(){
+  let bytes=0; try{ bytes=(localStorage.getItem(STORE_KEY)||'').length*2; }catch(e){}
+  const mb=bytes/1048576, pct=Math.min(100, mb/5*100);
+  $('#storageInfo').textContent = `Uso aproximado: ${mb.toFixed(2)} MB de ~5 MB (${pct.toFixed(0)} %).`+(storageOK?'':' ⚠️ El último guardado falló.');
+  $('#storageBar').style.width = pct+'%';
+  $('#storageBar').style.background = pct>85 ? 'var(--red)' : '';
+}
+
+/* Formulario de producto */
+let pendingImg; // undefined = sin cambios, null = usar ilustración, string = nueva imagen
+function openProductForm(id){
+  const p = id ? getProduct(id) : null;
+  pendingImg = undefined;
+  $('#pFormTitle').textContent = p ? 'Editar producto' : 'Agregar producto';
+  $('#tabFormBtn').textContent = p ? 'Editar producto' : 'Agregar producto';
+  $('#pId').value = p ? p.id : '';
+  $('#pName').value = p ? p.name : '';
+  $('#pCat').value = p ? p.cat : CATEGORIES[0];
+  $('#pDesc').value = p ? p.desc : '';
+  $('#pPrice').value = p ? p.price : '';
+  $('#pStock').value = p ? p.stock : '';
+  $('#pStatus').value = p && p.soldOut ? 'soldout' : 'auto';
+  $('#pFeatured').checked = !!(p && p.featured);
+  $('#pImg').value = '';
+  $('#pPreview').src = p ? productImage(p) : toDataURI(genericArt($('#pCat').value));
+  $('#pErr').textContent = '';
+  adminTab='form'; renderAdmin();
+  $('#admin').scrollIntoView({behavior:'smooth'});
+}
+/* Reduce el tamaño de una imagen subida para ahorrar espacio */
+function compressImage(file, maxSide=720, quality=.82){
+  return new Promise((resolve,reject)=>{
+    if (!file.type.startsWith('image/')) return reject(new Error('El archivo no es una imagen.'));
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('No se pudo leer el archivo.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('El formato de imagen no es compatible.'));
+      img.onload=()=>{
+        const scale=Math.min(1, maxSide/Math.max(img.width,img.height));
+        const c=document.createElement('canvas'); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+        const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+        resolve(c.toDataURL('image/jpeg',quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function onImageChosen(){
+  const f=$('#pImg').files[0]; if (!f) return;
+  $('#pErr').textContent='Procesando imagen…';
+  try{
+    let data=await compressImage(f);
+    if (data.length>450000) data=await compressImage(f,520,.68); // si sigue pesada, la reduce más
+    pendingImg=data; $('#pPreview').src=data; $('#pErr').textContent='';
+  }catch(err){ pendingImg=undefined; $('#pImg').value=''; $('#pErr').textContent=err.message; }
+}
+function submitProduct(e){
+  e.preventDefault();
+  const id=$('#pId').value, name=$('#pName').value.trim(), cat=$('#pCat').value, desc=$('#pDesc').value.trim();
+  const price=parseFloat($('#pPrice').value), stock=Number($('#pStock').value);
+  const err=m=>{ $('#pErr').textContent=m; };
+  if (!name) return err('El producto necesita un nombre.');
+  if (!CATEGORIES.includes(cat)) return err('Selecciona una categoría válida.');
+  if ($('#pPrice').value==='' || isNaN(price)) return err('Indica un precio.');
+  if (price<0) return err('El precio no puede ser negativo.');
+  if ($('#pStock').value==='' || isNaN(stock)) return err('Indica la cantidad disponible.');
+  if (stock<0) return err('La cantidad no puede ser negativa.');
+  if (!Number.isInteger(stock)) return err('La cantidad debe ser un número entero.');
+  if (state.products.some(p=>p.id!==id && p.name.toLowerCase()===name.toLowerCase())) return err('Ya existe un producto con ese nombre.');
+  const ok = commit(()=>{
+    let p = id ? getProduct(id) : null;
+    if (!p){ p={id:'p'+Date.now().toString(36), art:null, img:null}; state.products.push(p); }
+    Object.assign(p,{name,cat,desc,price:round2(price),stock,soldOut:$('#pStatus').value==='soldout',featured:$('#pFeatured').checked});
+    if (pendingImg!==undefined) p.img=pendingImg;
+  });
+  if (!ok){ err('No se pudo guardar: el almacenamiento está lleno. Prueba con una imagen más pequeña o elimina imágenes de otros productos.'); return; }
+  pendingCartNotices = validateCart(); // por si cambió precio/inventario
+  toast(id?'Producto actualizado.':'Producto agregado.','ok');
+  adminTab='productos'; $('#tabFormBtn').textContent='Agregar producto'; renderAll();
+}
+function deleteProduct(id){
+  const p=getProduct(id); if(!p) return;
+  if (!confirm(`¿Eliminar “${p.name}”? Podrás restaurarlo desde la Papelera.`)) return;
+  commit(()=>{ state.products=state.products.filter(x=>x.id!==id); state.trash.unshift({...p,deletedAt:new Date().toISOString()}); state.cart=state.cart.filter(c=>c.id!==id); });
+  toast('Producto movido a la papelera.','ok');
+}
+function changeOrderStatus(oid, newStatus, selectEl){
+  const o=state.orders.find(x=>x.id===oid); if(!o) return;
+  const old=o.status; if (old===newStatus) return;
+  if (!o.demo && newStatus==='Cancelado' && !o.stockReturned){
+    if (!confirm('Al cancelar, las unidades de este pedido regresarán al inventario. ¿Continuar?')){ selectEl.value=old; return; }
+    commit(()=>{ o.items.forEach(i=>{const p=getProduct(i.id); if(p) p.stock=(p.stock|0)+i.qty;}); o.stockReturned=true; o.status=newStatus; });
+  } else if (!o.demo && old==='Cancelado' && o.stockReturned){
+    const lack=o.items.filter(i=>{const p=getProduct(i.id); return !p || (p.stock|0)<i.qty;});
+    if (lack.length){ alert('No hay inventario suficiente para reactivar este pedido: '+lack.map(i=>i.name).join(', ')); selectEl.value=old; return; }
+    commit(()=>{ o.items.forEach(i=>{const p=getProduct(i.id); p.stock-=i.qty;}); o.stockReturned=false; o.status=newStatus; });
+  } else commit(()=>{ o.status=newStatus; });
+  toast(`Pedido ${oid}: ${newStatus}`,'ok');
+}
+function fillBizForm(){
+  const s=state.settings;
+  $('#bName').value=s.name; $('#bSlogan').value=s.slogan; $('#bDesc').value=s.description; $('#bAbout').value=s.about;
+  $('#bMission').value=s.mission; $('#bVision').value=s.vision; $('#bEmail').value=s.email; $('#bPhone').value=s.phone;
+  $('#bLocation').value=s.location; $('#bAddress').value=s.address; $('#bHours').value=s.hours.join('\n');
+  $('#cBlue').value=s.colors.blue; $('#cPurple').value=s.colors.purple; $('#cGreen').value=s.colors.green; $('#cTeal').value=s.colors.teal;
+  $('#bErr').textContent='';
+}
+function submitBiz(e){
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  if (!v('#bName')) return $('#bErr').textContent='El nombre del negocio no puede estar vacío.';
+  if (v('#bEmail') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('#bEmail'))) return $('#bErr').textContent='El correo no es válido.';
+  if (v('#bPhone').replace(/\D/g,'').length<8) return $('#bErr').textContent='El teléfono debe tener al menos 8 dígitos (incluye el código de país para WhatsApp).';
+  const ok=commit(()=>{
+    Object.assign(state.settings,{name:v('#bName'),slogan:v('#bSlogan'),description:v('#bDesc'),about:v('#bAbout'),mission:v('#bMission'),vision:v('#bVision'),
+      email:v('#bEmail'),phone:v('#bPhone'),location:v('#bLocation'),address:v('#bAddress')||'pendiente de definir',
+      hours:$('#bHours').value.split('\n').map(x=>x.trim()).filter(Boolean),
+      colors:{blue:$('#cBlue').value,purple:$('#cPurple').value,green:$('#cGreen').value,teal:$('#cTeal').value}});
+  });
+  if (ok){ renderServices(); toast('Información del negocio actualizada.','ok'); }
+}
+
+/* ---------- 13. Renderizado general ---------- */
+function renderAll(){
+  applySettings(); renderFeatured(); renderCategoryChips(); renderCatalog(); renderCart(); renderAuthUI(); renderAdmin();
+}
+
+/* ---------- 14. Eventos ---------- */
+function bindEvents(){
+  // Menú móvil
+  $('#menuToggle').addEventListener('click',()=>{ const n=$('#mainNav'); const o=n.classList.toggle('open'); $('#menuToggle').setAttribute('aria-expanded',o); });
+  $$('#mainNav a, #mainNav button').forEach(a=>a.addEventListener('click',()=>{ $('#mainNav').classList.remove('open'); $('#menuToggle').setAttribute('aria-expanded','false'); }));
+
+  // Productos
+  ['#featuredGrid','#catalogGrid'].forEach(s=>{ $(s).addEventListener('click',onProductGridClick); $(s).addEventListener('change',onQtyInput); });
+  ['#fSearch','#fMin','#fMax'].forEach(s=>$(s).addEventListener('input',renderCatalog));
+  ['#fCat','#fSort'].forEach(s=>$(s).addEventListener('change',renderCatalog));
+  $('#fClear').addEventListener('click',()=>{ $('#fSearch').value='';$('#fCat').value='';$('#fMin').value='';$('#fMax').value='';$('#fSort').value='default'; renderCatalog(); });
+  $('#categoryChips').addEventListener('click',e=>{ const c=e.target.closest('[data-cat]'); if(!c) return; $('#fCat').value=c.dataset.cat; $('#fSearch').value=''; renderCatalog(); $('#productos').scrollIntoView({behavior:'smooth'}); });
+
+  // Carrito
+  $('#cartList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-cart]'); if(!b||b.dataset.cart==='set') return;
+    const id=b.closest('.cart-item').dataset.id, l=state.cart.find(c=>c.id===id); if(!l) return;
+    if (b.dataset.cart==='inc') setCartQty(id,l.qty+1);
+    if (b.dataset.cart==='dec') setCartQty(id,l.qty-1);
+    if (b.dataset.cart==='remove'){ commit(()=>{ state.cart=state.cart.filter(c=>c.id!==id); }); toast('Producto eliminado del carrito.'); }
+  });
+  $('#cartList').addEventListener('change',e=>{ if(e.target.dataset.cart==='set') setCartQty(e.target.closest('.cart-item').dataset.id, parseInt(e.target.value,10)); });
+  $('#clearCartBtn').addEventListener('click',()=>{ if(state.cart.length && confirm('¿Vaciar todo el carrito?')){ commit(()=>{state.cart=[];}); toast('Carrito vaciado.'); } });
+  $('#checkoutBtn').addEventListener('click',openCheckout);
+
+  // Modales
+  document.addEventListener('click',e=>{
+    if (e.target.matches('[data-close]')) closeModal(e.target.closest('.modal'));
+    else if (e.target.classList.contains('modal')) closeModal(e.target);
+    if (e.target.closest('[data-open-login]')) showLogin();
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.modal').forEach(m=>{ if(!m.classList.contains('hidden')) closeModal(m); }); });
+
+  // Inicio de sesión
+  $('#enterClient').addEventListener('click',()=>{ setRole('client'); closeModal($('#loginModal')); renderAll(); toast('¡Bienvenido/a! Ya puedes explorar y comprar.','ok'); });
+  $('#enterAdmin').addEventListener('click',()=>{
+    if (isAdmin()){ closeModal($('#loginModal')); location.hash='#admin'; return; }
+    $('#loginChoose').classList.add('hidden'); $('#loginAdmin').classList.remove('hidden'); $('#adminPass').value=''; $('#loginErr').textContent=''; $('#passHintValue').textContent=state.password; /* muestra la contraseña vigente */ setTimeout(()=>$('#adminPass').focus(),50);
+  });
+  $('#loginBack').addEventListener('click',()=>{ $('#loginAdmin').classList.add('hidden'); $('#loginChoose').classList.remove('hidden'); });
+  $('#loginAdmin').addEventListener('submit',e=>{
+    e.preventDefault();
+    if ($('#adminPass').value===state.password){
+      setRole('admin'); adminTab='resumen'; closeModal($('#loginModal')); renderAll(); toast('Acceso de administrador concedido.','ok');
+      setTimeout(()=>$('#admin').scrollIntoView({behavior:'smooth'}),60);
+    } else { $('#loginErr').textContent='Contraseña incorrecta. Inténtalo de nuevo.'; $('#adminPass').select(); }
+  });
+  $('#logoutFromModal').addEventListener('click',()=>{ closeModal($('#loginModal')); logoutAdmin(); });
+  $('#adminLogout').addEventListener('click',logoutAdmin);
+
+  // Panel de administración
+  $('#adminTabs').addEventListener('click',e=>{
+    const t=e.target.closest('[data-tab]'); if(!t||!isAdmin()) return;
+    if (t.dataset.tab==='form' && !$('#pId').value && adminTab!=='form') { openProductForm(null); return; }
+    adminTab=t.dataset.tab; if(adminTab==='negocio') fillBizForm(); renderAdmin();
+  });
+  $('#aSearch').addEventListener('input',renderAdminTable);
+  $('#aCat').addEventListener('change',renderAdminTable);
+  $('#aNewBtn').addEventListener('click',()=>openProductForm(null));
+  $('#aTable').addEventListener('click',e=>{
+    const b=e.target.closest('[data-row]'); if(!b) return;
+    const id=b.closest('tr').dataset.id;
+    if (b.dataset.row==='edit') openProductForm(id);
+    if (b.dataset.row==='delete') deleteProduct(id);
+  });
+  $('#aTable').addEventListener('change',e=>{
+    const f=e.target.dataset.inline; if(!f) return;
+    const p=getProduct(e.target.closest('tr').dataset.id); if(!p) return;
+    if (f==='price'||f==='stock'){
+      const v=Number(e.target.value);
+      if (e.target.value===''||isNaN(v)||v<0||(f==='stock'&&!Number.isInteger(v))){ toast(f==='price'?'Precio no válido (no puede ser negativo).':'Cantidad no válida (entero, sin negativos).','err'); e.target.value=p[f]; return; }
+      commit(()=>{ p[f]= f==='price'?round2(v):v; });
+    } else commit(()=>{ p[f]=e.target.checked; });
+    pendingCartNotices = validateCart(); renderCart();
+    toast('Cambio guardado.','ok');
+  });
+  $('#ordersTable').addEventListener('change',e=>{ if(e.target.matches('[data-order-status]')) changeOrderStatus(e.target.closest('tr').dataset.oid, e.target.value, e.target); });
+  $('#trashTable').addEventListener('click',e=>{
+    const b=e.target.closest('[data-trash]'); if(!b) return;
+    const i=+b.closest('tr').dataset.ti, p=state.trash[i]; if(!p) return;
+    if (b.dataset.trash==='restore'){
+      commit(()=>{ const {deletedAt,...rest}=p; if(state.products.some(x=>x.id===rest.id)) rest.id='p'+Date.now().toString(36); state.products.push(rest); state.trash.splice(i,1); });
+      toast('Producto restaurado.','ok');
+    } else if (confirm(`¿Eliminar “${p.name}” definitivamente? Esta acción no se puede deshacer.`)){
+      commit(()=>{ state.trash.splice(i,1); }); toast('Producto eliminado definitivamente.');
+    }
+  });
+  $('#pForm').addEventListener('submit',submitProduct);
+  $('#pImg').addEventListener('change',onImageChosen);
+  $('#pImgReset').addEventListener('click',()=>{
+    pendingImg=null; $('#pImg').value='';
+    const p=getProduct($('#pId').value);
+    $('#pPreview').src = p && typeof p.art==='number' ? productImage({...p,img:null}) : toDataURI(genericArt($('#pCat').value));
+  });
+  $('#pCat').addEventListener('change',()=>{ const p=getProduct($('#pId').value); if(!pendingImg && !(p&&(p.img||typeof p.art==='number'))) $('#pPreview').src=toDataURI(genericArt($('#pCat').value)); });
+  $('#pCancel').addEventListener('click',()=>{ $('#pId').value=''; $('#tabFormBtn').textContent='Agregar producto'; adminTab='productos'; renderAdmin(); });
+  $('#bizForm').addEventListener('submit',submitBiz);
+  $('#bColorsReset').addEventListener('click',()=>{ $('#cBlue').value=ORIGINAL_COLORS.blue; $('#cPurple').value=ORIGINAL_COLORS.purple; $('#cGreen').value=ORIGINAL_COLORS.green; $('#cTeal').value=ORIGINAL_COLORS.teal; toast('Colores restablecidos. Presiona “Guardar cambios” para aplicarlos.'); });
+  $('#pwForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const o=$('#pwOld').value, n=$('#pwNew').value, n2=$('#pwNew2').value, er=$('#pwErr');
+    if (o!==state.password) return er.textContent='La contraseña actual no es correcta.';
+    if (n.length<8) return er.textContent='La nueva contraseña debe tener al menos 8 caracteres.';
+    if (n!==n2) return er.textContent='Las contraseñas nuevas no coinciden.';
+    if (commit(()=>{ state.password=n; })){ er.textContent=''; e.target.reset(); toast('Contraseña actualizada.','ok'); }
+  });
+  $('#resetDemo').addEventListener('click',()=>{
+    if (!confirm('¿Restaurar todos los datos de demostración? Se perderán productos, imágenes, pedidos y cambios del negocio (la contraseña se conserva).')) return;
+    const pw=state.password; state=defaultState(pw);
+    if (save()){ renderServices(); renderAll(); toast('Datos de demostración restaurados.','ok'); }
+  });
+
+  // Formulario de contacto
+  const contactText=()=>{ const n=$('#cName').value.trim(), m=$('#cMsg').value.trim(); if(!m){ $('#cErr').textContent='Escribe tu mensaje antes de enviarlo.'; return null; } $('#cErr').textContent=''; return (n?`Hola, soy ${n}. `:'Hola. ')+m; };
+  $('#cWhats').addEventListener('click',()=>{ const t=contactText(); if(t) window.open(waLink(t),'_blank','noopener'); });
+  $('#cMail').addEventListener('click',()=>{ const t=contactText(); if(t) location.href=`mailto:${state.settings.email}?subject=${encodeURIComponent('Consulta desde la página web')}&body=${encodeURIComponent(t)}`; });
+
+  // Sincroniza si los datos cambian en otra pestaña del mismo navegador
+  window.addEventListener('storage',e=>{ if(e.key===STORE_KEY){ state=load(); renderServices(); renderAll(); } });
+}
+
+/* ---------- 15. Inicio ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+fillCategorySelects();
+renderServices();
+bindEvents();
+renderAll();
+if (!getRole()) showLogin(); // pantalla de acceso al abrir la página
+</script>
+</body>
+</html>
